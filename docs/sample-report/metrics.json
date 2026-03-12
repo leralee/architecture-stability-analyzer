@@ -1,0 +1,209 @@
+{
+  "runParameters" : {
+    "project" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/examples/tiny-demo-project",
+    "level" : "package",
+    "out" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/reports/tiny-demo",
+    "format" : [ "html", "json" ],
+    "exclude" : "",
+    "maxDepth" : 64,
+    "includeTests" : false,
+    "asiConfig" : ""
+  },
+  "analysisLevel" : "PACKAGE",
+  "nodeCount" : 7,
+  "edgeCount" : 19,
+  "cycleCount" : 1,
+  "overallAsi" : 0.401031746031746,
+  "nodeMetrics" : {
+    "com.demo.analytics" : {
+      "fanIn" : 2,
+      "fanOut" : 1,
+      "ca" : 2,
+      "ce" : 1,
+      "instability" : 0.3333333333333333,
+      "degreeCentrality" : 0.25,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.5
+    },
+    "com.demo.api" : {
+      "fanIn" : 2,
+      "fanOut" : 2,
+      "ca" : 2,
+      "ce" : 2,
+      "instability" : 0.5,
+      "degreeCentrality" : 0.3333333333333333,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.3944444444444445
+    },
+    "com.demo.infra" : {
+      "fanIn" : 3,
+      "fanOut" : 2,
+      "ca" : 3,
+      "ce" : 2,
+      "instability" : 0.4,
+      "degreeCentrality" : 0.4166666666666667,
+      "betweennessCentrality" : 7.0,
+      "asi" : 0.40222222222222226
+    },
+    "com.demo.model" : {
+      "fanIn" : 4,
+      "fanOut" : 0,
+      "ca" : 4,
+      "ce" : 0,
+      "instability" : 0.0,
+      "degreeCentrality" : 0.3333333333333333,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.9111111111111111
+    },
+    "com.demo.repo" : {
+      "fanIn" : 3,
+      "fanOut" : 2,
+      "ca" : 3,
+      "ce" : 2,
+      "instability" : 0.4,
+      "degreeCentrality" : 0.4166666666666667,
+      "betweennessCentrality" : 5.0,
+      "asi" : 0.40222222222222226
+    },
+    "com.demo.service" : {
+      "fanIn" : 3,
+      "fanOut" : 6,
+      "ca" : 3,
+      "ce" : 6,
+      "instability" : 0.6666666666666666,
+      "degreeCentrality" : 0.75,
+      "betweennessCentrality" : 7.5,
+      "asi" : 0.10000000000000009
+    },
+    "com.demo.util" : {
+      "fanIn" : 2,
+      "fanOut" : 6,
+      "ca" : 2,
+      "ce" : 6,
+      "instability" : 0.75,
+      "degreeCentrality" : 0.6666666666666666,
+      "betweennessCentrality" : 3.5,
+      "asi" : 0.09722222222222232
+    }
+  },
+  "asiPerNode" : {
+    "com.demo.analytics" : 0.5,
+    "com.demo.api" : 0.3944444444444445,
+    "com.demo.infra" : 0.40222222222222226,
+    "com.demo.model" : 0.9111111111111111,
+    "com.demo.repo" : 0.40222222222222226,
+    "com.demo.service" : 0.10000000000000009,
+    "com.demo.util" : 0.09722222222222232
+  },
+  "asiPerPackage" : {
+    "com.demo.analytics" : 0.5,
+    "com.demo.api" : 0.3944444444444445,
+    "com.demo.infra" : 0.40222222222222226,
+    "com.demo.model" : 0.9111111111111111,
+    "com.demo.repo" : 0.40222222222222226,
+    "com.demo.service" : 0.10000000000000009,
+    "com.demo.util" : 0.09722222222222232
+  },
+  "stronglyConnectedComponents" : [ [ "com.demo.analytics", "com.demo.api", "com.demo.infra", "com.demo.repo", "com.demo.service", "com.demo.util" ] ],
+  "patterns" : [ {
+    "type" : "CYCLIC_DEPENDENCY",
+    "title" : "Циклическая зависимость",
+    "severity" : "high",
+    "description" : "Найдена сильно связанная компонента размером 6, что усиливает каскадные изменения.",
+    "nodes" : [ "com.demo.analytics", "com.demo.api", "com.demo.infra", "com.demo.repo", "com.demo.service", "com.demo.util" ],
+    "recommendation" : "Разорвите цикл через выделение интерфейса/порта и перенос зависимостей в слой абстракций."
+  }, {
+    "type" : "GOD_NODE",
+    "title" : "Перегруженный пакет/класс",
+    "severity" : "high",
+    "description" : "Узел имеет экстремально высокую исходящую степень=6, что указывает на концентрацию ответственности.",
+    "nodes" : [ "com.demo.service" ],
+    "recommendation" : "Разделите узел на тематические модули и сократите число внешних зависимостей через фасады/интерфейсы."
+  }, {
+    "type" : "HUB_DEPENDENCY",
+    "title" : "Узел-хаб",
+    "severity" : "medium",
+    "description" : "Высокая центральность узла (центральность=0.7500) относительно p95=0.7250.",
+    "nodes" : [ "com.demo.service" ],
+    "recommendation" : "Снизьте транзитивную связанность: выделите промежуточные сервисы или перенесите общие функции в стабильный модуль."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=6), превышающую адаптивный порог p95=6.0000.",
+    "nodes" : [ "com.demo.service" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=6), превышающую адаптивный порог p95=6.0000.",
+    "nodes" : [ "com.demo.util" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  } ],
+  "edges" : [ {
+    "source" : "com.demo.infra",
+    "target" : "com.demo.service"
+  }, {
+    "source" : "com.demo.infra",
+    "target" : "com.demo.util"
+  }, {
+    "source" : "com.demo.util",
+    "target" : "com.demo.analytics"
+  }, {
+    "source" : "com.demo.util",
+    "target" : "com.demo.api"
+  }, {
+    "source" : "com.demo.util",
+    "target" : "com.demo.infra"
+  }, {
+    "source" : "com.demo.util",
+    "target" : "com.demo.model"
+  }, {
+    "source" : "com.demo.util",
+    "target" : "com.demo.repo"
+  }, {
+    "source" : "com.demo.util",
+    "target" : "com.demo.service"
+  }, {
+    "source" : "com.demo.api",
+    "target" : "com.demo.service"
+  }, {
+    "source" : "com.demo.api",
+    "target" : "com.demo.model"
+  }, {
+    "source" : "com.demo.service",
+    "target" : "com.demo.analytics"
+  }, {
+    "source" : "com.demo.service",
+    "target" : "com.demo.model"
+  }, {
+    "source" : "com.demo.service",
+    "target" : "com.demo.repo"
+  }, {
+    "source" : "com.demo.service",
+    "target" : "com.demo.util"
+  }, {
+    "source" : "com.demo.service",
+    "target" : "com.demo.api"
+  }, {
+    "source" : "com.demo.service",
+    "target" : "com.demo.infra"
+  }, {
+    "source" : "com.demo.repo",
+    "target" : "com.demo.infra"
+  }, {
+    "source" : "com.demo.repo",
+    "target" : "com.demo.model"
+  }, {
+    "source" : "com.demo.analytics",
+    "target" : "com.demo.repo"
+  } ],
+  "weights" : {
+    "instability" : 0.3,
+    "cycles" : 0.3,
+    "centrality" : 0.2,
+    "coupling" : 0.2
+  },
+  "generatedAt" : 1772278529.339722000
+}

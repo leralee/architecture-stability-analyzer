@@ -2,13 +2,15 @@
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PROJECT_PATH="$PROJECT_ROOT/examples/architecture-variants/variant-a-bad"
+OUT_PATH="$PROJECT_ROOT/reports/variant-a-baseline"
 
 mvn -f "$PROJECT_ROOT/pom.xml" -DskipTests package
 
 java -jar "$PROJECT_ROOT/target/arch-analyzer.jar" \
-  --project "$PROJECT_ROOT/examples/tiny-demo-project" \
+  --project "$PROJECT_PATH" \
   --level package \
-  --out "$PROJECT_ROOT/reports/tiny-demo" \
+  --out "$OUT_PATH" \
   --format html,json
 
-echo "Report generated: $PROJECT_ROOT/reports/tiny-demo/report/index.html"
+echo "Отчет сгенерирован: $OUT_PATH/report/index.html"

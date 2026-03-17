@@ -1,8 +1,8 @@
 {
   "runParameters" : {
-    "project" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/examples/tiny-demo-project",
+    "project" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/examples/architecture-variants/variant-a-bad",
     "level" : "package",
-    "out" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/reports/tiny-demo",
+    "out" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/reports/variant-a-baseline",
     "format" : [ "html", "json" ],
     "exclude" : "",
     "maxDepth" : 64,
@@ -205,5 +205,5 @@
     "centrality" : 0.2,
     "coupling" : 0.2
   },
-  "generatedAt" : 1772278529.339722000
+  "generatedAt" : 1773744166.388874000
 }

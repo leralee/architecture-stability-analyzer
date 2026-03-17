@@ -14,9 +14,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class JavaSourceParserTest {
 
     @Test
-    void shouldParseTinyDemoProjectAndExtractDependencies() {
+    void shouldParseVariantABadAndExtractDependencies() {
         AnalysisConfig config = new AnalysisConfig(
-                Path.of("examples/tiny-demo-project"),
+                Path.of("examples/architecture-variants/variant-a-bad"),
                 AnalysisLevel.CLASS,
                 Path.of("target/test-output"),
                 EnumSet.of(OutputFormat.JSON),

@@ -81,9 +81,13 @@ public final class CliOptions {
 
     public static String usage() {
         return """
-                Использование:
+                Анализ архитектуры:
                   java -jar target/arch-analyzer.jar --project <path> --level package|class --out <dir>
                       [--format html,json] [--exclude <regex>] [--max-depth N] [--include-tests] [--asi-config <path>]
+
+                Compare-отчет (до/после):
+                  java -jar target/arch-analyzer.jar --compare-before <before-metrics.json> --compare-after <after-metrics.json> --out <dir>
+                      [--format html,json]
                 """;
     }
 }

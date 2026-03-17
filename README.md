@@ -12,15 +12,18 @@
   - `report/index.html`
   - `report/metrics.json`
   - `report/graph.dot`
+- Генерирует compare-отчет До/После:
+  - `compare-report/index.html`
+  - `compare-report/compare.json`
 
 ## Быстрый старт
 
 ```bash
 mvn -DskipTests package
 java -jar target/arch-analyzer.jar \
-  --project examples/tiny-demo-project \
+  --project examples/architecture-variants/variant-a-bad \
   --level package \
-  --out reports/tiny-demo \
+  --out reports/variant-a-baseline \
   --format html,json
 ```
 
@@ -29,6 +32,30 @@ java -jar target/arch-analyzer.jar \
 ```bash
 ./scripts/run_analyzer.sh
 ```
+
+## Эксперимент чувствительности (реальные версии A/B)
+
+В репозитории есть две версии одного демо-проекта:
+- `examples/architecture-variants/variant-a-bad` — ухудшенная архитектура
+- `examples/architecture-variants/variant-b-good` — улучшенная архитектура
+
+Запуск полного сценария (до/после + compare):
+
+```bash
+./scripts/run_variants_compare.sh
+```
+
+Результат:
+- `reports/variants-experiment/before/report/index.html`
+- `reports/variants-experiment/after/report/index.html`
+- `reports/variants-experiment/compare-report/index.html`
+
+Типичный результат compare:
+- `ASI`: `0.4010 -> 0.6671` (`+0.2661`)
+- `cycles`: `1 -> 0` (`-1`)
+- `risky nodes`: `6 -> 1` (`-5`)
+- `max centrality`: `0.7500 -> 0.5000` (`-0.2500`)
+- вывод: `Архитектура улучшилась`
 
 ## CLI
 
@@ -44,6 +71,30 @@ java -jar target/arch-analyzer.jar \
   [--asi-config <path-to-yaml-or-json>]
 ```
 
+## Compare-report (чувствительность модели)
+
+```text
+java -jar target/arch-analyzer.jar \
+  --compare-before <before-metrics.json> \
+  --compare-after <after-metrics.json> \
+  --out <dir> \
+  [--format html,json]
+```
+
+Скрипт для удобства:
+
+```bash
+./scripts/run_compare_report.sh <before-metrics.json> <after-metrics.json> [out-dir]
+```
+
+Что показывает compare-report:
+- ASI до/после и дельта
+- число циклов до/после и дельта
+- число рискованных узлов до/после и дельта
+- изменение centrality (max centrality и центральный узел)
+- топ рискованных узлов до/после
+- итог: “архитектура улучшилась / ухудшилась / без значимых изменений”
+
 ## Конфиг весов ASI (пример)
 
 ```yaml
@@ -57,11 +108,14 @@ weights:
 ## Структура репозитория
 - `src/main/java/com/leralee/archanalyzer/*` — основной код анализатора
 - `src/test/java/com/leralee/archanalyzer/*` — unit-тесты
-- `examples/tiny-demo-project` — демонстрационный Java-проект
+- `examples/architecture-variants/variant-a-bad` — версия с деградационными паттернами (baseline До)
+- `examples/architecture-variants/variant-b-good` — улучшенная версия (После)
 - `docs/thesis-materials.md` — модель, формулы, ограничения
 - `docs/experiment-plan.md` — план апробации на open-source проектах
 - `docs/sample-report` — примерные артефакты отчета
-- `scripts/run_analyzer.sh` — скрипт запуска
+- `scripts/run_analyzer.sh` — скрипт одиночного запуска на Variant A
+- `scripts/run_compare_report.sh` — скрипт compare-отчета
+- `scripts/run_variants_compare.sh` — скрипт эксперимента A/B
 - `reports/` — каталог для генерируемых отчетов (игнорируется git)
 
 ## Ограничения текущей версии

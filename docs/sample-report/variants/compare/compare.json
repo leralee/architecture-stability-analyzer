@@ -1,0 +1,63 @@
+{
+  "asiBefore" : 0.401031746031746,
+  "asiAfter" : 0.6671428571428571,
+  "asiDelta" : 0.26611111111111113,
+  "cyclesBefore" : 1,
+  "cyclesAfter" : 0,
+  "cyclesDelta" : -1,
+  "riskyNodesBefore" : 6,
+  "riskyNodesAfter" : 1,
+  "riskyNodesDelta" : -5,
+  "maxCentralityBefore" : 0.75,
+  "maxCentralityAfter" : 0.5,
+  "maxCentralityDelta" : -0.25,
+  "topCentralNodeBefore" : "com.demo.service",
+  "topCentralNodeAfter" : "com.demo.service",
+  "topRiskBefore" : [ {
+    "node" : "com.demo.util",
+    "asi" : 0.09722222222222232
+  }, {
+    "node" : "com.demo.service",
+    "asi" : 0.10000000000000009
+  }, {
+    "node" : "com.demo.api",
+    "asi" : 0.3944444444444445
+  }, {
+    "node" : "com.demo.infra",
+    "asi" : 0.40222222222222226
+  }, {
+    "node" : "com.demo.repo",
+    "asi" : 0.40222222222222226
+  }, {
+    "node" : "com.demo.analytics",
+    "asi" : 0.5
+  }, {
+    "node" : "com.demo.model",
+    "asi" : 0.9111111111111111
+  } ],
+  "topRiskAfter" : [ {
+    "node" : "com.demo.service",
+    "asi" : 0.35
+  }, {
+    "node" : "com.demo.api",
+    "asi" : 0.5533333333333333
+  }, {
+    "node" : "com.demo.repo",
+    "asi" : 0.6366666666666667
+  }, {
+    "node" : "com.demo.analytics",
+    "asi" : 0.7433333333333333
+  }, {
+    "node" : "com.demo.infra",
+    "asi" : 0.76
+  }, {
+    "node" : "com.demo.util",
+    "asi" : 0.76
+  }, {
+    "node" : "com.demo.model",
+    "asi" : 0.8666666666666667
+  } ],
+  "conclusion" : "Архитектура улучшилась",
+  "explanation" : "ASI: 0.4010 -> 0.6671 (+0.2661); циклы: 1 -> 0 (-1); рискованные узлы: 6 -> 1 (-5); max centrality: 0.7500 -> 0.5000 (-0.2500).",
+  "generatedAt" : 1773744177.354959000
+}

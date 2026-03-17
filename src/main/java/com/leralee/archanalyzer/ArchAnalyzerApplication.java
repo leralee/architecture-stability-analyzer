@@ -2,17 +2,22 @@ package com.leralee.archanalyzer;
 
 import com.leralee.archanalyzer.cli.CliOptions;
 import com.leralee.archanalyzer.cli.ConsoleSummaryPrinter;
+import com.leralee.archanalyzer.cli.CompareCliOptions;
+import com.leralee.archanalyzer.cli.CompareConsoleSummaryPrinter;
 import com.leralee.archanalyzer.graph.DependencyGraphBuilder;
 import com.leralee.archanalyzer.graph.GraphExporter;
 import com.leralee.archanalyzer.metrics.MetricsCalculator;
 import com.leralee.archanalyzer.model.AnalysisConfig;
 import com.leralee.archanalyzer.model.AnalysisLevel;
 import com.leralee.archanalyzer.model.AnalysisResult;
+import com.leralee.archanalyzer.model.CompareConfig;
+import com.leralee.archanalyzer.model.CompareReport;
 import com.leralee.archanalyzer.model.DependencyEdge;
 import com.leralee.archanalyzer.model.NodeMetrics;
 import com.leralee.archanalyzer.model.ProjectDependencyData;
 import com.leralee.archanalyzer.parser.JavaSourceParser;
 import com.leralee.archanalyzer.patterns.PatternDetector;
+import com.leralee.archanalyzer.report.CompareReportGenerator;
 import com.leralee.archanalyzer.report.ReportGenerator;
 import com.leralee.archanalyzer.scoring.AsiCalculator;
 import com.leralee.archanalyzer.scoring.AsiConfigLoader;
@@ -35,6 +40,13 @@ public class ArchAnalyzerApplication {
     public static void main(String[] args) {
         try {
             Locale.setDefault(Locale.US);
+            if (CompareCliOptions.isCompareMode(args)) {
+                CompareConfig compareConfig = CompareCliOptions.parse(args);
+                CompareReport compareReport = new CompareReportGenerator().generate(compareConfig);
+                new CompareConsoleSummaryPrinter().print(compareReport);
+                return;
+            }
+
             AnalysisConfig config = CliOptions.parse(args);
             AnalysisResult result = run(config);
             new ConsoleSummaryPrinter().print(result);

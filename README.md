@@ -60,6 +60,10 @@ java -jar target/arch-analyzer.jar \
 - `reports/variants-experiment/before/report/index.html`
 - `reports/variants-experiment/after/report/index.html`
 - `reports/variants-experiment/compare-report/index.html`
+- `reports/variants-experiment/before/report/graph.svg`
+- `reports/variants-experiment/after/report/graph.svg`
+- `reports/variants-experiment/before/report/graph-risky.svg`
+- `reports/variants-experiment/after/report/graph-risky.svg`
 
 Типичный результат compare:
 - `ASI`: `0.4010 -> 0.6671` (`+0.2661`)
@@ -67,6 +71,34 @@ java -jar target/arch-analyzer.jar \
 - `risky nodes`: `6 -> 1` (`-5`)
 - `max centrality`: `0.7500 -> 0.5000` (`-0.2500`)
 - вывод: `Архитектура улучшилась`
+
+## Анализ внешнего open-source проекта
+
+Выбранный проект: **spring-projects/spring-petclinic**  
+Репозиторий: `https://github.com/spring-projects/spring-petclinic`  
+Зафиксированный commit для воспроизводимости: `edf4db28affcc4741c79850a3d95bc3f177b5ff9`
+
+Запуск baseline-анализа:
+
+```bash
+./scripts/run_external_sample.sh
+```
+
+Скрипт:
+- скачивает/обновляет внешний проект на фиксированный commit;
+- запускает анализатор на уровне `class`;
+- генерирует HTML/JSON/DOT-артефакты.
+
+Результат анализа:
+- `reports/external-spring-petclinic-class/report/index.html`
+- `reports/external-spring-petclinic-class/report/metrics.json`
+- `reports/external-spring-petclinic-class/report/artifact.json`
+- `reports/external-spring-petclinic-class/report/graph.dot`
+- `reports/external-spring-petclinic-class/report/graph-risky.dot`
+
+Зафиксированный sample в документации:
+- `docs/external-sample-report/*`
+- `docs/external-project-summary.md`
 
 ## CLI
 
@@ -116,6 +148,20 @@ weights:
   coupling: 0.20
 ```
 
+Дополнительный готовый конфиг в репозитории:
+- `configs/asi-config-cycles-priority.yaml` (повышенный вес циклов)
+
+Запуск варианта анализа с явным `asiConfig`:
+
+```bash
+./scripts/run_analyzer_with_asi_config.sh
+```
+
+Результат:
+- `reports/variant-a-with-asi-config/report/index.html`
+- `reports/variant-a-with-asi-config/report/metrics.json`
+- `reports/variant-a-with-asi-config/report/artifact.json`
+
 ## Структура репозитория
 - `src/main/java/com/leralee/archanalyzer/*` — основной код анализатора
 - `src/test/java/com/leralee/archanalyzer/*` — unit-тесты
@@ -123,10 +169,16 @@ weights:
 - `examples/architecture-variants/variant-b-good` — улучшенная версия (После)
 - `docs/thesis-materials.md` — модель, формулы, ограничения
 - `docs/experiment-plan.md` — план апробации на open-source проектах
+- `docs/external-project-analysis.md` — выбор внешнего OSS-проекта и сценарий запуска
+- `docs/external-project-summary.md` — краткие результаты baseline-анализа внешнего проекта
+- `docs/external-sample-report` — зафиксированные артефакты внешнего baseline-кейса
 - `docs/sample-report` — примерные артефакты отчета
+- `configs/asi-config-cycles-priority.yaml` — пример пользовательского конфига весов ASI
 - `scripts/run_analyzer.sh` — скрипт одиночного запуска на Variant A
+- `scripts/run_analyzer_with_asi_config.sh` — скрипт запуска с пользовательским `--asi-config`
 - `scripts/run_compare_report.sh` — скрипт compare-отчета
 - `scripts/run_variants_compare.sh` — скрипт эксперимента A/B
+- `scripts/run_external_sample.sh` — скрипт baseline-анализа внешнего OSS-проекта
 - `reports/` — каталог для генерируемых отчетов (игнорируется git)
 
 ## Ограничения текущей версии

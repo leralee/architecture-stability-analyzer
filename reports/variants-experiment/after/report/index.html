@@ -6,10 +6,13 @@
   <title>Отчет об архитектурной устойчивости</title>
   <style>
     :root {
-      --bg: #f7f8f5;
+      --bg: #f6f8fa;
       --panel: #ffffff;
       --text: #1d252c;
       --accent: #0f766e;
+      --positive: #15803d;
+      --negative: #b91c1c;
+      --neutral: #0f766e;
       --warn: #b45309;
       --danger: #b91c1c;
       --line: #d6dbe0;
@@ -17,13 +20,13 @@
     body {
       margin: 0;
       font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 0% 0%, #eaf7f4, transparent 40%), var(--bg);
+      background: linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
       color: var(--text);
     }
     .container {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 28px;
+      padding: 30px;
     }
     h1, h2 {
       margin-top: 0;
@@ -37,13 +40,24 @@
     .card {
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
     .metric {
-      font-size: 28px;
-      font-weight: 700;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-top: 4px;
       color: var(--accent);
+    }
+    .metric-positive { color: var(--positive); }
+    .metric-negative { color: var(--negative); }
+    .metric-neutral { color: var(--neutral); }
+    .metric-label {
+      color: #4b5563;
+      font-size: 14px;
+      margin-top: 6px;
     }
     table {
       width: 100%;
@@ -57,6 +71,12 @@
     }
     th {
       background: #f0f4f7;
+    }
+    tr.risk-top-1 td {
+      background: #fff3f3;
+    }
+    tr.risk-top-3 td {
+      background: #fff8ef;
     }
     .grid {
       display: grid;
@@ -84,15 +104,19 @@
 <body>
 <div class="container">
   <h1>Отчет анализатора архитектурной устойчивости</h1>
-  <p>Дата формирования: 2026-03-18T09:25:28.306334Z</p>
+  <p>Дата формирования: 2026-03-18T11:32:37.260835Z</p>
   <p>Уровень анализа: <code>пакетный</code></p>
 
   <section class="summary">
-    <div class="card"><div>Интегральный индекс ASI</div><div class="metric">0.6671</div></div>
+    <div class="card">
+      <div>Интегральный индекс ASI</div>
+      <div class="metric metric-positive">0.6671</div>
+      <div class="metric-label">Уровень: высокая</div>
+    </div>
     <div class="card"><div>Узлы</div><div class="metric">7</div></div>
     <div class="card"><div>Ребра</div><div class="metric">12</div></div>
     <div class="card"><div>Циклы</div><div class="metric">0</div></div>
-    <div class="card"><div>Уровень устойчивости</div><div class="metric" style="font-size:24px;">высокая</div></div>
+    <div class="card"><div>Уровень устойчивости</div><div class="metric metric-positive" style="font-size:26px;">высокая</div></div>
   </section>
 
   <section class="card">
@@ -106,13 +130,13 @@
       <h2>Топ рискованных узлов</h2>
       <table>
         <thead><tr><th>Узел</th><th>ASI</th></tr></thead>
-        <tbody><tr><td>com.demo.service</td><td>0.3500</td></tr>
-<tr><td>com.demo.api</td><td>0.5533</td></tr>
-<tr><td>com.demo.repo</td><td>0.6367</td></tr>
-<tr><td>com.demo.analytics</td><td>0.7433</td></tr>
-<tr><td>com.demo.infra</td><td>0.7600</td></tr>
-<tr><td>com.demo.util</td><td>0.7600</td></tr>
-<tr><td>com.demo.model</td><td>0.8667</td></tr></tbody>
+        <tbody><tr class="risk-top-1"><td>com.demo.service</td><td>0.3500</td></tr>
+<tr class="risk-top-3"><td>com.demo.api</td><td>0.5533</td></tr>
+<tr class="risk-top-3"><td>com.demo.repo</td><td>0.6367</td></tr>
+<tr class=""><td>com.demo.analytics</td><td>0.7433</td></tr>
+<tr class=""><td>com.demo.infra</td><td>0.7600</td></tr>
+<tr class=""><td>com.demo.util</td><td>0.7600</td></tr>
+<tr class=""><td>com.demo.model</td><td>0.8667</td></tr></tbody>
       </table>
     </div>
 

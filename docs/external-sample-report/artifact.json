@@ -1,0 +1,1148 @@
+{
+  "summary" : {
+    "analysisLevel" : "class",
+    "nodeCount" : 25,
+    "edgeCount" : 39,
+    "cycleCount" : 0,
+    "patternCount" : 10,
+    "asiOverall" : 0.7197714285714285,
+    "stabilityLevel" : "высокая",
+    "interpretationScale" : "0.0-0.3: низкая, 0.3-0.6: средняя, 0.6-1.0: высокая",
+    "generatedAt" : 1774610744.992156000
+  },
+  "metricsByNode" : {
+    "org.springframework.samples.petclinic.PetClinicApplication" : {
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "ca" : 0,
+      "ce" : 1,
+      "instability" : 1.0,
+      "degreeCentrality" : 0.020833333333333332,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.638095238095238
+    },
+    "org.springframework.samples.petclinic.PetClinicRuntimeHints" : {
+      "fanIn" : 1,
+      "fanOut" : 3,
+      "ca" : 1,
+      "ce" : 3,
+      "instability" : 0.75,
+      "degreeCentrality" : 0.08333333333333333,
+      "betweennessCentrality" : 5.0,
+      "asi" : 0.5607142857142857
+    },
+    "org.springframework.samples.petclinic.model.BaseEntity" : {
+      "fanIn" : 4,
+      "fanOut" : 0,
+      "ca" : 4,
+      "ce" : 0,
+      "instability" : 0.0,
+      "degreeCentrality" : 0.08333333333333333,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.8857142857142857
+    },
+    "org.springframework.samples.petclinic.model.NamedEntity" : {
+      "fanIn" : 4,
+      "fanOut" : 1,
+      "ca" : 4,
+      "ce" : 1,
+      "instability" : 0.2,
+      "degreeCentrality" : 0.10416666666666667,
+      "betweennessCentrality" : 7.4,
+      "asi" : 0.7638095238095238
+    },
+    "org.springframework.samples.petclinic.model.Person" : {
+      "fanIn" : 3,
+      "fanOut" : 1,
+      "ca" : 3,
+      "ce" : 1,
+      "instability" : 0.25,
+      "degreeCentrality" : 0.08333333333333333,
+      "betweennessCentrality" : 3.7,
+      "asi" : 0.7773809523809524
+    },
+    "org.springframework.samples.petclinic.owner.Owner" : {
+      "fanIn" : 4,
+      "fanOut" : 3,
+      "ca" : 4,
+      "ce" : 3,
+      "instability" : 0.42857142857142855,
+      "degreeCentrality" : 0.14583333333333334,
+      "betweennessCentrality" : 17.9,
+      "asi" : 0.5714285714285714
+    },
+    "org.springframework.samples.petclinic.owner.OwnerController" : {
+      "fanIn" : 0,
+      "fanOut" : 2,
+      "ca" : 0,
+      "ce" : 2,
+      "instability" : 1.0,
+      "degreeCentrality" : 0.041666666666666664,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.5761904761904761
+    },
+    "org.springframework.samples.petclinic.owner.OwnerRepository" : {
+      "fanIn" : 3,
+      "fanOut" : 1,
+      "ca" : 3,
+      "ce" : 1,
+      "instability" : 0.25,
+      "degreeCentrality" : 0.08333333333333333,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.7773809523809524
+    },
+    "org.springframework.samples.petclinic.owner.Pet" : {
+      "fanIn" : 3,
+      "fanOut" : 3,
+      "ca" : 3,
+      "ce" : 3,
+      "instability" : 0.5,
+      "degreeCentrality" : 0.125,
+      "betweennessCentrality" : 13.4,
+      "asi" : 0.5785714285714286
+    },
+    "org.springframework.samples.petclinic.owner.PetController" : {
+      "fanIn" : 0,
+      "fanOut" : 6,
+      "ca" : 0,
+      "ce" : 6,
+      "instability" : 1.0,
+      "degreeCentrality" : 0.125,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.3285714285714285
+    },
+    "org.springframework.samples.petclinic.owner.PetType" : {
+      "fanIn" : 4,
+      "fanOut" : 1,
+      "ca" : 4,
+      "ce" : 1,
+      "instability" : 0.2,
+      "degreeCentrality" : 0.10416666666666667,
+      "betweennessCentrality" : 4.7,
+      "asi" : 0.7638095238095238
+    },
+    "org.springframework.samples.petclinic.owner.PetTypeFormatter" : {
+      "fanIn" : 0,
+      "fanOut" : 2,
+      "ca" : 0,
+      "ce" : 2,
+      "instability" : 1.0,
+      "degreeCentrality" : 0.041666666666666664,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.5761904761904761
+    },
+    "org.springframework.samples.petclinic.owner.PetTypeRepository" : {
+      "fanIn" : 2,
+      "fanOut" : 1,
+      "ca" : 2,
+      "ce" : 1,
+      "instability" : 0.3333333333333333,
+      "degreeCentrality" : 0.0625,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.780952380952381
+    },
+    "org.springframework.samples.petclinic.owner.PetValidator" : {
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "ca" : 1,
+      "ce" : 1,
+      "instability" : 0.5,
+      "degreeCentrality" : 0.041666666666666664,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.7595238095238095
+    },
+    "org.springframework.samples.petclinic.owner.Visit" : {
+      "fanIn" : 3,
+      "fanOut" : 1,
+      "ca" : 3,
+      "ce" : 1,
+      "instability" : 0.25,
+      "degreeCentrality" : 0.08333333333333333,
+      "betweennessCentrality" : 3.9,
+      "asi" : 0.7773809523809524
+    },
+    "org.springframework.samples.petclinic.owner.VisitController" : {
+      "fanIn" : 0,
+      "fanOut" : 3,
+      "ca" : 0,
+      "ce" : 3,
+      "instability" : 1.0,
+      "degreeCentrality" : 0.0625,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.5142857142857143
+    },
+    "org.springframework.samples.petclinic.system.CacheConfiguration" : {
+      "fanIn" : 0,
+      "fanOut" : 0,
+      "ca" : 0,
+      "ce" : 0,
+      "instability" : 0.0,
+      "degreeCentrality" : 0.0,
+      "betweennessCentrality" : 0.0,
+      "asi" : 1.0
+    },
+    "org.springframework.samples.petclinic.system.CrashController" : {
+      "fanIn" : 0,
+      "fanOut" : 0,
+      "ca" : 0,
+      "ce" : 0,
+      "instability" : 0.0,
+      "degreeCentrality" : 0.0,
+      "betweennessCentrality" : 0.0,
+      "asi" : 1.0
+    },
+    "org.springframework.samples.petclinic.system.WebConfiguration" : {
+      "fanIn" : 0,
+      "fanOut" : 0,
+      "ca" : 0,
+      "ce" : 0,
+      "instability" : 0.0,
+      "degreeCentrality" : 0.0,
+      "betweennessCentrality" : 0.0,
+      "asi" : 1.0
+    },
+    "org.springframework.samples.petclinic.system.WelcomeController" : {
+      "fanIn" : 0,
+      "fanOut" : 0,
+      "ca" : 0,
+      "ce" : 0,
+      "instability" : 0.0,
+      "degreeCentrality" : 0.0,
+      "betweennessCentrality" : 0.0,
+      "asi" : 1.0
+    },
+    "org.springframework.samples.petclinic.vet.Specialty" : {
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "ca" : 1,
+      "ce" : 1,
+      "instability" : 0.5,
+      "degreeCentrality" : 0.041666666666666664,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.7595238095238095
+    },
+    "org.springframework.samples.petclinic.vet.Vet" : {
+      "fanIn" : 4,
+      "fanOut" : 3,
+      "ca" : 4,
+      "ce" : 3,
+      "instability" : 0.42857142857142855,
+      "degreeCentrality" : 0.14583333333333334,
+      "betweennessCentrality" : 16.0,
+      "asi" : 0.5714285714285714
+    },
+    "org.springframework.samples.petclinic.vet.VetController" : {
+      "fanIn" : 0,
+      "fanOut" : 3,
+      "ca" : 0,
+      "ce" : 3,
+      "instability" : 1.0,
+      "degreeCentrality" : 0.0625,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.5142857142857143
+    },
+    "org.springframework.samples.petclinic.vet.VetRepository" : {
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "ca" : 1,
+      "ce" : 1,
+      "instability" : 0.5,
+      "degreeCentrality" : 0.041666666666666664,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.7595238095238095
+    },
+    "org.springframework.samples.petclinic.vet.Vets" : {
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "ca" : 1,
+      "ce" : 1,
+      "instability" : 0.5,
+      "degreeCentrality" : 0.041666666666666664,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.7595238095238095
+    }
+  },
+  "normalizedMetricsByNode" : {
+    "org.springframework.samples.petclinic.PetClinicApplication" : {
+      "instability" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.3,
+        "contribution" : 0.3
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.020833333333333332,
+        "normalizedValue" : 0.14285714285714285,
+        "weight" : 0.2,
+        "contribution" : 0.02857142857142857
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.3619047619047619,
+      "asi" : 0.638095238095238
+    },
+    "org.springframework.samples.petclinic.PetClinicRuntimeHints" : {
+      "instability" : {
+        "rawValue" : 0.75,
+        "normalizedValue" : 0.75,
+        "weight" : 0.3,
+        "contribution" : 0.22499999999999998
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.08333333333333333,
+        "normalizedValue" : 0.5714285714285714,
+        "weight" : 0.2,
+        "contribution" : 0.11428571428571428
+      },
+      "coupling" : {
+        "rawValue" : 3.0,
+        "normalizedValue" : 0.5,
+        "weight" : 0.2,
+        "contribution" : 0.1
+      },
+      "riskScore" : 0.4392857142857143,
+      "asi" : 0.5607142857142857
+    },
+    "org.springframework.samples.petclinic.model.BaseEntity" : {
+      "instability" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.08333333333333333,
+        "normalizedValue" : 0.5714285714285714,
+        "weight" : 0.2,
+        "contribution" : 0.11428571428571428
+      },
+      "coupling" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "riskScore" : 0.11428571428571428,
+      "asi" : 0.8857142857142857
+    },
+    "org.springframework.samples.petclinic.model.NamedEntity" : {
+      "instability" : {
+        "rawValue" : 0.2,
+        "normalizedValue" : 0.2,
+        "weight" : 0.3,
+        "contribution" : 0.06
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.10416666666666667,
+        "normalizedValue" : 0.7142857142857143,
+        "weight" : 0.2,
+        "contribution" : 0.14285714285714288
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.2361904761904762,
+      "asi" : 0.7638095238095238
+    },
+    "org.springframework.samples.petclinic.model.Person" : {
+      "instability" : {
+        "rawValue" : 0.25,
+        "normalizedValue" : 0.25,
+        "weight" : 0.3,
+        "contribution" : 0.075
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.08333333333333333,
+        "normalizedValue" : 0.5714285714285714,
+        "weight" : 0.2,
+        "contribution" : 0.11428571428571428
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.2226190476190476,
+      "asi" : 0.7773809523809524
+    },
+    "org.springframework.samples.petclinic.owner.Owner" : {
+      "instability" : {
+        "rawValue" : 0.42857142857142855,
+        "normalizedValue" : 0.42857142857142855,
+        "weight" : 0.3,
+        "contribution" : 0.12857142857142856
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.14583333333333334,
+        "normalizedValue" : 1.0,
+        "weight" : 0.2,
+        "contribution" : 0.2
+      },
+      "coupling" : {
+        "rawValue" : 3.0,
+        "normalizedValue" : 0.5,
+        "weight" : 0.2,
+        "contribution" : 0.1
+      },
+      "riskScore" : 0.4285714285714286,
+      "asi" : 0.5714285714285714
+    },
+    "org.springframework.samples.petclinic.owner.OwnerController" : {
+      "instability" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.3,
+        "contribution" : 0.3
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.041666666666666664,
+        "normalizedValue" : 0.2857142857142857,
+        "weight" : 0.2,
+        "contribution" : 0.05714285714285714
+      },
+      "coupling" : {
+        "rawValue" : 2.0,
+        "normalizedValue" : 0.3333333333333333,
+        "weight" : 0.2,
+        "contribution" : 0.06666666666666667
+      },
+      "riskScore" : 0.4238095238095238,
+      "asi" : 0.5761904761904761
+    },
+    "org.springframework.samples.petclinic.owner.OwnerRepository" : {
+      "instability" : {
+        "rawValue" : 0.25,
+        "normalizedValue" : 0.25,
+        "weight" : 0.3,
+        "contribution" : 0.075
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.08333333333333333,
+        "normalizedValue" : 0.5714285714285714,
+        "weight" : 0.2,
+        "contribution" : 0.11428571428571428
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.2226190476190476,
+      "asi" : 0.7773809523809524
+    },
+    "org.springframework.samples.petclinic.owner.Pet" : {
+      "instability" : {
+        "rawValue" : 0.5,
+        "normalizedValue" : 0.5,
+        "weight" : 0.3,
+        "contribution" : 0.15
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.125,
+        "normalizedValue" : 0.8571428571428571,
+        "weight" : 0.2,
+        "contribution" : 0.17142857142857143
+      },
+      "coupling" : {
+        "rawValue" : 3.0,
+        "normalizedValue" : 0.5,
+        "weight" : 0.2,
+        "contribution" : 0.1
+      },
+      "riskScore" : 0.4214285714285714,
+      "asi" : 0.5785714285714286
+    },
+    "org.springframework.samples.petclinic.owner.PetController" : {
+      "instability" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.3,
+        "contribution" : 0.3
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.125,
+        "normalizedValue" : 0.8571428571428571,
+        "weight" : 0.2,
+        "contribution" : 0.17142857142857143
+      },
+      "coupling" : {
+        "rawValue" : 6.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.2,
+        "contribution" : 0.2
+      },
+      "riskScore" : 0.6714285714285715,
+      "asi" : 0.3285714285714285
+    },
+    "org.springframework.samples.petclinic.owner.PetType" : {
+      "instability" : {
+        "rawValue" : 0.2,
+        "normalizedValue" : 0.2,
+        "weight" : 0.3,
+        "contribution" : 0.06
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.10416666666666667,
+        "normalizedValue" : 0.7142857142857143,
+        "weight" : 0.2,
+        "contribution" : 0.14285714285714288
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.2361904761904762,
+      "asi" : 0.7638095238095238
+    },
+    "org.springframework.samples.petclinic.owner.PetTypeFormatter" : {
+      "instability" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.3,
+        "contribution" : 0.3
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.041666666666666664,
+        "normalizedValue" : 0.2857142857142857,
+        "weight" : 0.2,
+        "contribution" : 0.05714285714285714
+      },
+      "coupling" : {
+        "rawValue" : 2.0,
+        "normalizedValue" : 0.3333333333333333,
+        "weight" : 0.2,
+        "contribution" : 0.06666666666666667
+      },
+      "riskScore" : 0.4238095238095238,
+      "asi" : 0.5761904761904761
+    },
+    "org.springframework.samples.petclinic.owner.PetTypeRepository" : {
+      "instability" : {
+        "rawValue" : 0.3333333333333333,
+        "normalizedValue" : 0.3333333333333333,
+        "weight" : 0.3,
+        "contribution" : 0.09999999999999999
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.0625,
+        "normalizedValue" : 0.42857142857142855,
+        "weight" : 0.2,
+        "contribution" : 0.08571428571428572
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.21904761904761905,
+      "asi" : 0.780952380952381
+    },
+    "org.springframework.samples.petclinic.owner.PetValidator" : {
+      "instability" : {
+        "rawValue" : 0.5,
+        "normalizedValue" : 0.5,
+        "weight" : 0.3,
+        "contribution" : 0.15
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.041666666666666664,
+        "normalizedValue" : 0.2857142857142857,
+        "weight" : 0.2,
+        "contribution" : 0.05714285714285714
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.24047619047619045,
+      "asi" : 0.7595238095238095
+    },
+    "org.springframework.samples.petclinic.owner.Visit" : {
+      "instability" : {
+        "rawValue" : 0.25,
+        "normalizedValue" : 0.25,
+        "weight" : 0.3,
+        "contribution" : 0.075
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.08333333333333333,
+        "normalizedValue" : 0.5714285714285714,
+        "weight" : 0.2,
+        "contribution" : 0.11428571428571428
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.2226190476190476,
+      "asi" : 0.7773809523809524
+    },
+    "org.springframework.samples.petclinic.owner.VisitController" : {
+      "instability" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.3,
+        "contribution" : 0.3
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.0625,
+        "normalizedValue" : 0.42857142857142855,
+        "weight" : 0.2,
+        "contribution" : 0.08571428571428572
+      },
+      "coupling" : {
+        "rawValue" : 3.0,
+        "normalizedValue" : 0.5,
+        "weight" : 0.2,
+        "contribution" : 0.1
+      },
+      "riskScore" : 0.48571428571428565,
+      "asi" : 0.5142857142857143
+    },
+    "org.springframework.samples.petclinic.system.CacheConfiguration" : {
+      "instability" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "coupling" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "riskScore" : 0.0,
+      "asi" : 1.0
+    },
+    "org.springframework.samples.petclinic.system.CrashController" : {
+      "instability" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "coupling" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "riskScore" : 0.0,
+      "asi" : 1.0
+    },
+    "org.springframework.samples.petclinic.system.WebConfiguration" : {
+      "instability" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "coupling" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "riskScore" : 0.0,
+      "asi" : 1.0
+    },
+    "org.springframework.samples.petclinic.system.WelcomeController" : {
+      "instability" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "coupling" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "riskScore" : 0.0,
+      "asi" : 1.0
+    },
+    "org.springframework.samples.petclinic.vet.Specialty" : {
+      "instability" : {
+        "rawValue" : 0.5,
+        "normalizedValue" : 0.5,
+        "weight" : 0.3,
+        "contribution" : 0.15
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.041666666666666664,
+        "normalizedValue" : 0.2857142857142857,
+        "weight" : 0.2,
+        "contribution" : 0.05714285714285714
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.24047619047619045,
+      "asi" : 0.7595238095238095
+    },
+    "org.springframework.samples.petclinic.vet.Vet" : {
+      "instability" : {
+        "rawValue" : 0.42857142857142855,
+        "normalizedValue" : 0.42857142857142855,
+        "weight" : 0.3,
+        "contribution" : 0.12857142857142856
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.14583333333333334,
+        "normalizedValue" : 1.0,
+        "weight" : 0.2,
+        "contribution" : 0.2
+      },
+      "coupling" : {
+        "rawValue" : 3.0,
+        "normalizedValue" : 0.5,
+        "weight" : 0.2,
+        "contribution" : 0.1
+      },
+      "riskScore" : 0.4285714285714286,
+      "asi" : 0.5714285714285714
+    },
+    "org.springframework.samples.petclinic.vet.VetController" : {
+      "instability" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.3,
+        "contribution" : 0.3
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.0625,
+        "normalizedValue" : 0.42857142857142855,
+        "weight" : 0.2,
+        "contribution" : 0.08571428571428572
+      },
+      "coupling" : {
+        "rawValue" : 3.0,
+        "normalizedValue" : 0.5,
+        "weight" : 0.2,
+        "contribution" : 0.1
+      },
+      "riskScore" : 0.48571428571428565,
+      "asi" : 0.5142857142857143
+    },
+    "org.springframework.samples.petclinic.vet.VetRepository" : {
+      "instability" : {
+        "rawValue" : 0.5,
+        "normalizedValue" : 0.5,
+        "weight" : 0.3,
+        "contribution" : 0.15
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.041666666666666664,
+        "normalizedValue" : 0.2857142857142857,
+        "weight" : 0.2,
+        "contribution" : 0.05714285714285714
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.24047619047619045,
+      "asi" : 0.7595238095238095
+    },
+    "org.springframework.samples.petclinic.vet.Vets" : {
+      "instability" : {
+        "rawValue" : 0.5,
+        "normalizedValue" : 0.5,
+        "weight" : 0.3,
+        "contribution" : 0.15
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.041666666666666664,
+        "normalizedValue" : 0.2857142857142857,
+        "weight" : 0.2,
+        "contribution" : 0.05714285714285714
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.16666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.03333333333333333
+      },
+      "riskScore" : 0.24047619047619045,
+      "asi" : 0.7595238095238095
+    }
+  },
+  "asiOverall" : 0.7197714285714285,
+  "asiByNode" : {
+    "org.springframework.samples.petclinic.PetClinicApplication" : 0.638095238095238,
+    "org.springframework.samples.petclinic.PetClinicRuntimeHints" : 0.5607142857142857,
+    "org.springframework.samples.petclinic.model.BaseEntity" : 0.8857142857142857,
+    "org.springframework.samples.petclinic.model.NamedEntity" : 0.7638095238095238,
+    "org.springframework.samples.petclinic.model.Person" : 0.7773809523809524,
+    "org.springframework.samples.petclinic.owner.Owner" : 0.5714285714285714,
+    "org.springframework.samples.petclinic.owner.OwnerController" : 0.5761904761904761,
+    "org.springframework.samples.petclinic.owner.OwnerRepository" : 0.7773809523809524,
+    "org.springframework.samples.petclinic.owner.Pet" : 0.5785714285714286,
+    "org.springframework.samples.petclinic.owner.PetController" : 0.3285714285714285,
+    "org.springframework.samples.petclinic.owner.PetType" : 0.7638095238095238,
+    "org.springframework.samples.petclinic.owner.PetTypeFormatter" : 0.5761904761904761,
+    "org.springframework.samples.petclinic.owner.PetTypeRepository" : 0.780952380952381,
+    "org.springframework.samples.petclinic.owner.PetValidator" : 0.7595238095238095,
+    "org.springframework.samples.petclinic.owner.Visit" : 0.7773809523809524,
+    "org.springframework.samples.petclinic.owner.VisitController" : 0.5142857142857143,
+    "org.springframework.samples.petclinic.system.CacheConfiguration" : 1.0,
+    "org.springframework.samples.petclinic.system.CrashController" : 1.0,
+    "org.springframework.samples.petclinic.system.WebConfiguration" : 1.0,
+    "org.springframework.samples.petclinic.system.WelcomeController" : 1.0,
+    "org.springframework.samples.petclinic.vet.Specialty" : 0.7595238095238095,
+    "org.springframework.samples.petclinic.vet.Vet" : 0.5714285714285714,
+    "org.springframework.samples.petclinic.vet.VetController" : 0.5142857142857143,
+    "org.springframework.samples.petclinic.vet.VetRepository" : 0.7595238095238095,
+    "org.springframework.samples.petclinic.vet.Vets" : 0.7595238095238095
+  },
+  "cycles" : {
+    "count" : 0,
+    "scc" : [ ]
+  },
+  "detectedPatterns" : [ {
+    "type" : "GOD_NODE",
+    "title" : "Перегруженный пакет/класс",
+    "severity" : "high",
+    "description" : "Узел имеет экстремально высокую исходящую степень=6, что указывает на концентрацию ответственности.",
+    "nodes" : [ "org.springframework.samples.petclinic.owner.PetController" ],
+    "recommendation" : "Разделите узел на тематические модули и сократите число внешних зависимостей через фасады/интерфейсы."
+  }, {
+    "type" : "HUB_DEPENDENCY",
+    "title" : "Узел-хаб",
+    "severity" : "medium",
+    "description" : "Высокая центральность узла (центральность=0.1458) относительно p95=0.1417.",
+    "nodes" : [ "org.springframework.samples.petclinic.owner.Owner" ],
+    "recommendation" : "Снизьте транзитивную связанность: выделите промежуточные сервисы или перенесите общие функции в стабильный модуль."
+  }, {
+    "type" : "HUB_DEPENDENCY",
+    "title" : "Узел-хаб",
+    "severity" : "medium",
+    "description" : "Высокая центральность узла (центральность=0.1458) относительно p95=0.1417.",
+    "nodes" : [ "org.springframework.samples.petclinic.vet.Vet" ],
+    "recommendation" : "Снизьте транзитивную связанность: выделите промежуточные сервисы или перенесите общие функции в стабильный модуль."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.",
+    "nodes" : [ "org.springframework.samples.petclinic.PetClinicRuntimeHints" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.",
+    "nodes" : [ "org.springframework.samples.petclinic.owner.Owner" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.",
+    "nodes" : [ "org.springframework.samples.petclinic.owner.Pet" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=6), превышающую адаптивный порог p95=3.0000.",
+    "nodes" : [ "org.springframework.samples.petclinic.owner.PetController" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.",
+    "nodes" : [ "org.springframework.samples.petclinic.owner.VisitController" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.",
+    "nodes" : [ "org.springframework.samples.petclinic.vet.Vet" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.",
+    "nodes" : [ "org.springframework.samples.petclinic.vet.VetController" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  } ],
+  "topRiskyNodes" : [ {
+    "node" : "org.springframework.samples.petclinic.owner.PetController",
+    "asi" : 0.3285714285714285,
+    "riskScore" : 0.6714285714285715
+  }, {
+    "node" : "org.springframework.samples.petclinic.owner.VisitController",
+    "asi" : 0.5142857142857143,
+    "riskScore" : 0.48571428571428565
+  }, {
+    "node" : "org.springframework.samples.petclinic.vet.VetController",
+    "asi" : 0.5142857142857143,
+    "riskScore" : 0.48571428571428565
+  }, {
+    "node" : "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+    "asi" : 0.5607142857142857,
+    "riskScore" : 0.4392857142857143
+  }, {
+    "node" : "org.springframework.samples.petclinic.owner.Owner",
+    "asi" : 0.5714285714285714,
+    "riskScore" : 0.4285714285714286
+  }, {
+    "node" : "org.springframework.samples.petclinic.vet.Vet",
+    "asi" : 0.5714285714285714,
+    "riskScore" : 0.4285714285714286
+  }, {
+    "node" : "org.springframework.samples.petclinic.owner.OwnerController",
+    "asi" : 0.5761904761904761,
+    "riskScore" : 0.4238095238095238
+  }, {
+    "node" : "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+    "asi" : 0.5761904761904761,
+    "riskScore" : 0.4238095238095238
+  }, {
+    "node" : "org.springframework.samples.petclinic.owner.Pet",
+    "asi" : 0.5785714285714286,
+    "riskScore" : 0.4214285714285714
+  }, {
+    "node" : "org.springframework.samples.petclinic.PetClinicApplication",
+    "asi" : 0.638095238095238,
+    "riskScore" : 0.3619047619047619
+  } ],
+  "calculationMetadata" : {
+    "formula" : "ASI = 1 - (w_instability*R_instability + w_cycles*R_cycles + w_centrality*R_centrality + w_coupling*R_coupling)",
+    "runParameters" : {
+      "project" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/.external/spring-petclinic",
+      "level" : "class",
+      "out" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/reports/external-spring-petclinic-class",
+      "format" : [ "html", "json" ],
+      "exclude" : "",
+      "maxDepth" : 64,
+      "includeTests" : false,
+      "asiConfig" : ""
+    },
+    "weightsConfigured" : {
+      "instability" : 0.3,
+      "cycles" : 0.3,
+      "centrality" : 0.2,
+      "coupling" : 0.2
+    },
+    "weightsNormalized" : {
+      "instability" : 0.3,
+      "cycles" : 0.3,
+      "centrality" : 0.2,
+      "coupling" : 0.2
+    },
+    "normalizationContext" : {
+      "maxCe" : 6.0,
+      "maxCentrality" : 0.14583333333333334
+    },
+    "overallContribution" : {
+      "avgInstabilityContribution" : 0.13908571428571426,
+      "avgCycleContribution" : 0.0,
+      "avgCentralityContribution" : 0.08914285714285715,
+      "avgCouplingContribution" : 0.05200000000000001,
+      "avgRiskScore" : 0.2802285714285714,
+      "overallAsi" : 0.7197714285714285
+    }
+  }
+}

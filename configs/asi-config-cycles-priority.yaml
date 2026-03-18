@@ -1,0 +1,5 @@
+weights:
+  instability: 0.20
+  cycles: 0.45
+  centrality: 0.15
+  coupling: 0.20

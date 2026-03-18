@@ -12,6 +12,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 /**
  * Формирует HTML-отчет для визуального анализа результатов.
@@ -40,10 +41,18 @@ public class HtmlReportRenderer {
                 .map(scc -> "<tr><td>%d</td><td>%s</td></tr>".formatted(scc.size(), escape(String.join(", ", scc))))
                 .collect(Collectors.joining("\n"));
 
-        String riskyRows = result.getAsiPerNode().entrySet().stream()
+        List<Map.Entry<String, Double>> riskyTop = result.getAsiPerNode().entrySet().stream()
                 .sorted(Map.Entry.comparingByValue())
                 .limit(10)
-                .map(e -> "<tr><td>%s</td><td>%.4f</td></tr>".formatted(escape(e.getKey()), e.getValue()))
+                .toList();
+
+        String riskyRows = IntStream.range(0, riskyTop.size())
+                .mapToObj(i -> {
+                    Map.Entry<String, Double> e = riskyTop.get(i);
+                    String rowClass = i == 0 ? "risk-top-1" : i < 3 ? "risk-top-3" : "";
+                    return "<tr class=\"%s\"><td>%s</td><td>%.4f</td></tr>"
+                            .formatted(rowClass, escape(e.getKey()), e.getValue());
+                })
                 .collect(Collectors.joining("\n"));
 
         String patterns = result.getPatterns().isEmpty()
@@ -52,6 +61,11 @@ public class HtmlReportRenderer {
 
         String stabilityLevel = AsiInterpretationUtils.level(result.getOverallAsi());
         String stabilityScale = AsiInterpretationUtils.scaleText();
+        String asiClass = switch (stabilityLevel) {
+            case "высокая" -> "metric-positive";
+            case "средняя" -> "metric-neutral";
+            default -> "metric-negative";
+        };
 
         return """
                 <!doctype html>
@@ -62,10 +76,13 @@ public class HtmlReportRenderer {
                   <title>Отчет об архитектурной устойчивости</title>
                   <style>
                     :root {
-                      --bg: #f7f8f5;
+                      --bg: #f6f8fa;
                       --panel: #ffffff;
                       --text: #1d252c;
                       --accent: #0f766e;
+                      --positive: #15803d;
+                      --negative: #b91c1c;
+                      --neutral: #0f766e;
                       --warn: #b45309;
                       --danger: #b91c1c;
                       --line: #d6dbe0;
@@ -73,13 +90,13 @@ public class HtmlReportRenderer {
                     body {
                       margin: 0;
                       font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-                      background: radial-gradient(circle at 0%% 0%%, #eaf7f4, transparent 40%%), var(--bg);
+                      background: linear-gradient(180deg, #f8fafc 0%%, var(--bg) 100%%);
                       color: var(--text);
                     }
                     .container {
                       max-width: 1100px;
                       margin: 0 auto;
-                      padding: 28px;
+                      padding: 30px;
                     }
                     h1, h2 {
                       margin-top: 0;
@@ -93,13 +110,24 @@ public class HtmlReportRenderer {
                     .card {
                       background: var(--panel);
                       border: 1px solid var(--line);
-                      border-radius: 12px;
-                      padding: 14px;
+                      border-radius: 16px;
+                      padding: 16px;
+                      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
                     }
                     .metric {
-                      font-size: 28px;
-                      font-weight: 700;
+                      font-size: 34px;
+                      font-weight: 800;
+                      line-height: 1.05;
+                      margin-top: 4px;
                       color: var(--accent);
+                    }
+                    .metric-positive { color: var(--positive); }
+                    .metric-negative { color: var(--negative); }
+                    .metric-neutral { color: var(--neutral); }
+                    .metric-label {
+                      color: #4b5563;
+                      font-size: 14px;
+                      margin-top: 6px;
                     }
                     table {
                       width: 100%%;
@@ -113,6 +141,12 @@ public class HtmlReportRenderer {
                     }
                     th {
                       background: #f0f4f7;
+                    }
+                    tr.risk-top-1 td {
+                      background: #fff3f3;
+                    }
+                    tr.risk-top-3 td {
+                      background: #fff8ef;
                     }
                     .grid {
                       display: grid;
@@ -144,11 +178,15 @@ public class HtmlReportRenderer {
                   <p>Уровень анализа: <code>%s</code></p>
 
                   <section class="summary">
-                    <div class="card"><div>Интегральный индекс ASI</div><div class="metric">%.4f</div></div>
+                    <div class="card">
+                      <div>Интегральный индекс ASI</div>
+                      <div class="metric %s">%.4f</div>
+                      <div class="metric-label">Уровень: %s</div>
+                    </div>
                     <div class="card"><div>Узлы</div><div class="metric">%d</div></div>
                     <div class="card"><div>Ребра</div><div class="metric">%d</div></div>
                     <div class="card"><div>Циклы</div><div class="metric">%d</div></div>
-                    <div class="card"><div>Уровень устойчивости</div><div class="metric" style="font-size:24px;">%s</div></div>
+                    <div class="card"><div>Уровень устойчивости</div><div class="metric %s" style="font-size:26px;">%s</div></div>
                   </section>
 
                   <section class="card">
@@ -201,10 +239,13 @@ public class HtmlReportRenderer {
                 """.formatted(
                 result.getGeneratedAt(),
                 translateAnalysisLevel(result),
+                asiClass,
                 result.getOverallAsi(),
+                escape(stabilityLevel),
                 result.getNodeCount(),
                 result.getEdgeCount(),
                 result.getCycleCount(),
+                asiClass,
                 escape(stabilityLevel),
                 escape(stabilityLevel),
                 escape(stabilityScale),

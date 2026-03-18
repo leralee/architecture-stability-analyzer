@@ -6,25 +6,60 @@
   <title>Сравнительный отчет (До/После)</title>
   <style>
     :root {
-      --bg: #f5f7f6;
+      --bg: #f6f8fa;
       --panel: #ffffff;
       --line: #d9dee4;
       --text: #1f2933;
       --accent: #0f766e;
-      --good: #166534;
+      --good: #15803d;
       --bad: #b91c1c;
-      --neutral: #92400e;
+      --neutral: #0f766e;
     }
-    body { margin: 0; font-family: "IBM Plex Sans", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #fbfcfd 0%, var(--bg) 100%);
+      color: var(--text);
+    }
     .container { max-width: 1100px; margin: 0 auto; padding: 28px; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-    .metric { font-size: 30px; font-weight: 700; color: var(--accent); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .metric-label {
+      font-size: 14px;
+      color: #4b5563;
+    }
+    .metric {
+      font-size: 34px;
+      line-height: 1.08;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--accent);
+    }
+    .metric-sub {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+    .value-positive { color: var(--good); }
+    .value-negative { color: var(--bad); }
+    .value-neutral { color: var(--neutral); }
     table { width: 100%; border-collapse: collapse; }
     th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
     th { background: #eef2f6; }
+    tr.risk-top-1 td { background: #fff3f3; }
+    tr.risk-top-3 td { background: #fff8ef; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .conclusion { margin-top: 16px; border-left: 4px solid var(--neutral); padding-left: 10px; }
+    .conclusion {
+      margin-top: 16px;
+      border-left: 4px solid var(--neutral);
+      padding-left: 10px;
+    }
     .conclusion.improved { border-left-color: var(--good); }
     .conclusion.degraded { border-left-color: var(--bad); }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
@@ -33,21 +68,67 @@
 <body>
 <div class="container">
   <h1>Сравнительный отчет архитектуры (До/После)</h1>
-  <p>Сформирован: 2026-03-18T09:25:28.793598Z</p>
+  <p>Сформирован: 2026-03-18T11:32:37.598496Z</p>
 
   <section class="cards">
-    <div class="card"><div>ASI до</div><div class="metric">0.4010</div></div>
-    <div class="card"><div>ASI после</div><div class="metric">0.6671</div></div>
-    <div class="card"><div>Дельта ASI</div><div class="metric">+0.2661</div></div>
-    <div class="card"><div>Циклы до</div><div class="metric">1</div></div>
-    <div class="card"><div>Циклы после</div><div class="metric">0</div></div>
-    <div class="card"><div>Дельта циклов</div><div class="metric">-1</div></div>
-    <div class="card"><div>Рискованные узлы до</div><div class="metric">6</div></div>
-    <div class="card"><div>Рискованные узлы после</div><div class="metric">1</div></div>
-    <div class="card"><div>Дельта рискованных узлов</div><div class="metric">-5</div></div>
-    <div class="card"><div>Макс. центральность до</div><div class="metric">0.7500</div></div>
-    <div class="card"><div>Макс. центральность после</div><div class="metric">0.5000</div></div>
-    <div class="card"><div>Дельта макс. центральности</div><div class="metric">-0.2500</div></div>
+    <div class="card">
+      <div class="metric-label">ASI до</div>
+      <div class="metric value-neutral">0.4010</div>
+      <div class="metric-sub">Уровень: средняя</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">ASI после</div>
+      <div class="metric value-positive">0.6671</div>
+      <div class="metric-sub">Уровень: высокая</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Дельта ASI</div>
+      <div class="metric value-positive">+0.2661</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Циклы до</div>
+      <div class="metric">1</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Циклы после</div>
+      <div class="metric">0</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Дельта циклов</div>
+      <div class="metric value-positive">-1</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Рискованные узлы до</div>
+      <div class="metric">6</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Рискованные узлы после</div>
+      <div class="metric">1</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Дельта рискованных узлов</div>
+      <div class="metric value-positive">-5</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Макс. центральность до</div>
+      <div class="metric">0.7500</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Макс. центральность после</div>
+      <div class="metric">0.5000</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Дельта макс. центральности</div>
+      <div class="metric value-positive">-0.2500</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Интерпретация ASI</h2>
+    <p><strong>Текущий уровень устойчивости (после):</strong> <span class="value-positive">высокая</span></p>
+    <p><strong>До:</strong> средняя</p>
+    <p><strong>После:</strong> высокая</p>
+    <p><strong>Шкала:</strong> 0.0-0.3: низкая, 0.3-0.6: средняя, 0.6-1.0: высокая</p>
   </section>
 
   <section class="card">
@@ -61,13 +142,13 @@
       <h2>Топ рискованных узлов (до)</h2>
       <table>
         <thead><tr><th>Узел</th><th>ASI</th></tr></thead>
-        <tbody><tr><td>com.demo.util</td><td>0.0972</td></tr>
-<tr><td>com.demo.service</td><td>0.1000</td></tr>
-<tr><td>com.demo.api</td><td>0.3944</td></tr>
-<tr><td>com.demo.infra</td><td>0.4022</td></tr>
-<tr><td>com.demo.repo</td><td>0.4022</td></tr>
-<tr><td>com.demo.analytics</td><td>0.5000</td></tr>
-<tr><td>com.demo.model</td><td>0.9111</td></tr></tbody>
+        <tbody><tr class="risk-top-1"><td>com.demo.util</td><td>0.0972</td></tr>
+<tr class="risk-top-3"><td>com.demo.service</td><td>0.1000</td></tr>
+<tr class="risk-top-3"><td>com.demo.api</td><td>0.3944</td></tr>
+<tr class=""><td>com.demo.infra</td><td>0.4022</td></tr>
+<tr class=""><td>com.demo.repo</td><td>0.4022</td></tr>
+<tr class=""><td>com.demo.analytics</td><td>0.5000</td></tr>
+<tr class=""><td>com.demo.model</td><td>0.9111</td></tr></tbody>
       </table>
     </div>
 
@@ -75,13 +156,13 @@
       <h2>Топ рискованных узлов (после)</h2>
       <table>
         <thead><tr><th>Узел</th><th>ASI</th></tr></thead>
-        <tbody><tr><td>com.demo.service</td><td>0.3500</td></tr>
-<tr><td>com.demo.api</td><td>0.5533</td></tr>
-<tr><td>com.demo.repo</td><td>0.6367</td></tr>
-<tr><td>com.demo.analytics</td><td>0.7433</td></tr>
-<tr><td>com.demo.infra</td><td>0.7600</td></tr>
-<tr><td>com.demo.util</td><td>0.7600</td></tr>
-<tr><td>com.demo.model</td><td>0.8667</td></tr></tbody>
+        <tbody><tr class="risk-top-1"><td>com.demo.service</td><td>0.3500</td></tr>
+<tr class="risk-top-3"><td>com.demo.api</td><td>0.5533</td></tr>
+<tr class="risk-top-3"><td>com.demo.repo</td><td>0.6367</td></tr>
+<tr class=""><td>com.demo.analytics</td><td>0.7433</td></tr>
+<tr class=""><td>com.demo.infra</td><td>0.7600</td></tr>
+<tr class=""><td>com.demo.util</td><td>0.7600</td></tr>
+<tr class=""><td>com.demo.model</td><td>0.8667</td></tr></tbody>
       </table>
     </div>
   </section>

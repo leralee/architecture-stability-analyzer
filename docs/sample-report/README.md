@@ -9,7 +9,7 @@
 - `variants/before/*`
 - `variants/after/*`
 - `variants/compare/*`
-  - в `variants/before` и `variants/after` дополнительно есть `artifact.json`, `graph.dot`, `graph-risky.dot`
+  - в `variants/before` и `variants/after` дополнительно есть `artifact.json`, `graph.dot`, `graph-risky.dot`, `graph.svg`, `graph-risky.svg`
 
 Для повторной генерации:
 

@@ -26,6 +26,18 @@ java -jar "$PROJECT_ROOT/target/arch-analyzer.jar" \
   --out "$OUT_ROOT" \
   --format html,json
 
+# Рендерим DOT в SVG для материалов защиты.
+for STAGE in before after; do
+  REPORT_DIR="$OUT_ROOT/$STAGE/report"
+  dot -Tsvg "$REPORT_DIR/graph.dot" -o "$REPORT_DIR/graph.svg"
+
+  dot -Tsvg "$REPORT_DIR/graph-risky.dot" -o "$REPORT_DIR/graph-risky.svg"
+done
+
 echo "Before report:  $OUT_ROOT/before/report/index.html"
 echo "After report:   $OUT_ROOT/after/report/index.html"
 echo "Compare report: $OUT_ROOT/compare-report/index.html"
+echo "Before graph (SVG): $OUT_ROOT/before/report/graph.svg"
+echo "After graph (SVG):  $OUT_ROOT/after/report/graph.svg"
+echo "Before risky graph (SVG): $OUT_ROOT/before/report/graph-risky.svg"
+echo "After risky graph (SVG):  $OUT_ROOT/after/report/graph-risky.svg"

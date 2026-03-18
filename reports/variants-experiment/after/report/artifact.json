@@ -8,7 +8,7 @@
     "asiOverall" : 0.6671428571428571,
     "stabilityLevel" : "высокая",
     "interpretationScale" : "0.0-0.3: низкая, 0.3-0.6: средняя, 0.6-1.0: высокая",
-    "generatedAt" : 1773825928.306334000
+    "generatedAt" : 1773833557.260835000
   },
   "metricsByNode" : {
     "com.demo.analytics" : {

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Отчет об архитектурной устойчивости</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --panel: #ffffff;
+      --text: #1d252c;
+      --accent: #0f766e;
+      --positive: #15803d;
+      --negative: #b91c1c;
+      --neutral: #0f766e;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --line: #d6dbe0;
+    }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+    h1, h2 {
+      margin-top: 0;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .metric {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-top: 4px;
+      color: var(--accent);
+    }
+    .metric-positive { color: var(--positive); }
+    .metric-negative { color: var(--negative); }
+    .metric-neutral { color: var(--neutral); }
+    .metric-label {
+      color: #4b5563;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 8px;
+      vertical-align: top;
+    }
+    th {
+      background: #f0f4f7;
+    }
+    tr.risk-top-1 td {
+      background: #fff3f3;
+    }
+    tr.risk-top-3 td {
+      background: #fff8ef;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .pattern {
+      margin-bottom: 10px;
+      border-left: 4px solid var(--warn);
+      padding-left: 10px;
+    }
+    .pattern.high {
+      border-left-color: var(--danger);
+    }
+    .pattern.medium {
+      border-left-color: var(--warn);
+    }
+    code {
+      background: #eef2f6;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Отчет анализатора архитектурной устойчивости</h1>
+  <p>Дата формирования: 2026-03-27T11:25:44.992156Z</p>
+  <p>Уровень анализа: <code>классовый</code></p>
+
+  <section class="summary">
+    <div class="card">
+      <div>Интегральный индекс ASI</div>
+      <div class="metric metric-positive">0.7198</div>
+      <div class="metric-label">Уровень: высокая</div>
+    </div>
+    <div class="card"><div>Узлы</div><div class="metric">25</div></div>
+    <div class="card"><div>Ребра</div><div class="metric">39</div></div>
+    <div class="card"><div>Циклы</div><div class="metric">0</div></div>
+    <div class="card"><div>Уровень устойчивости</div><div class="metric metric-positive" style="font-size:26px;">высокая</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Интерпретация результата</h2>
+    <p><strong>Текущий уровень архитектурной устойчивости:</strong> высокая</p>
+    <p><strong>Шкала:</strong> 0.0-0.3: низкая, 0.3-0.6: средняя, 0.6-1.0: высокая</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Топ рискованных узлов</h2>
+      <table>
+        <thead><tr><th>Узел</th><th>ASI</th></tr></thead>
+        <tbody><tr class="risk-top-1"><td>org.springframework.samples.petclinic.owner.PetController</td><td>0.3286</td></tr>
+<tr class="risk-top-3"><td>org.springframework.samples.petclinic.owner.VisitController</td><td>0.5143</td></tr>
+<tr class="risk-top-3"><td>org.springframework.samples.petclinic.vet.VetController</td><td>0.5143</td></tr>
+<tr class=""><td>org.springframework.samples.petclinic.PetClinicRuntimeHints</td><td>0.5607</td></tr>
+<tr class=""><td>org.springframework.samples.petclinic.owner.Owner</td><td>0.5714</td></tr>
+<tr class=""><td>org.springframework.samples.petclinic.vet.Vet</td><td>0.5714</td></tr>
+<tr class=""><td>org.springframework.samples.petclinic.owner.OwnerController</td><td>0.5762</td></tr>
+<tr class=""><td>org.springframework.samples.petclinic.owner.PetTypeFormatter</td><td>0.5762</td></tr>
+<tr class=""><td>org.springframework.samples.petclinic.owner.Pet</td><td>0.5786</td></tr>
+<tr class=""><td>org.springframework.samples.petclinic.PetClinicApplication</td><td>0.6381</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Топ по исходящим связям</h2>
+      <table>
+        <thead><tr><th>Узел</th><th>Исходящие связи</th><th>Входящие связи</th></tr></thead>
+        <tbody><tr><td>org.springframework.samples.petclinic.owner.PetController</td><td>6</td><td>0</td></tr>
+<tr><td>org.springframework.samples.petclinic.PetClinicRuntimeHints</td><td>3</td><td>1</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.Owner</td><td>3</td><td>4</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.Pet</td><td>3</td><td>3</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.VisitController</td><td>3</td><td>0</td></tr>
+<tr><td>org.springframework.samples.petclinic.vet.Vet</td><td>3</td><td>4</td></tr>
+<tr><td>org.springframework.samples.petclinic.vet.VetController</td><td>3</td><td>0</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.OwnerController</td><td>2</td><td>0</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.PetTypeFormatter</td><td>2</td><td>0</td></tr>
+<tr><td>org.springframework.samples.petclinic.PetClinicApplication</td><td>1</td><td>0</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Топ по центральности</h2>
+      <table>
+        <thead><tr><th>Узел</th><th>Центральность</th><th>ASI</th></tr></thead>
+        <tbody><tr><td>org.springframework.samples.petclinic.owner.Owner</td><td>0.1458</td><td>0.5714</td></tr>
+<tr><td>org.springframework.samples.petclinic.vet.Vet</td><td>0.1458</td><td>0.5714</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.Pet</td><td>0.1250</td><td>0.5786</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.PetController</td><td>0.1250</td><td>0.3286</td></tr>
+<tr><td>org.springframework.samples.petclinic.model.NamedEntity</td><td>0.1042</td><td>0.7638</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.PetType</td><td>0.1042</td><td>0.7638</td></tr>
+<tr><td>org.springframework.samples.petclinic.PetClinicRuntimeHints</td><td>0.0833</td><td>0.5607</td></tr>
+<tr><td>org.springframework.samples.petclinic.model.BaseEntity</td><td>0.0833</td><td>0.8857</td></tr>
+<tr><td>org.springframework.samples.petclinic.model.Person</td><td>0.0833</td><td>0.7774</td></tr>
+<tr><td>org.springframework.samples.petclinic.owner.OwnerRepository</td><td>0.0833</td><td>0.7774</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Сильно связанные компоненты (размер &gt; 1)</h2>
+      <table>
+        <thead><tr><th>Размер</th><th>Узлы</th></tr></thead>
+        <tbody><tr><td colspan="2">Циклы не обнаружены</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Обнаруженные паттерны деградации</h2>
+      <article class="pattern high">
+  <h3>Перегруженный пакет/класс</h3>
+  <p>Узел имеет экстремально высокую исходящую степень=6, что указывает на концентрацию ответственности.</p>
+  <p><strong>Критичность:</strong> высокая</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.owner.PetController</div>
+  <p><strong>Рекомендация:</strong> Разделите узел на тематические модули и сократите число внешних зависимостей через фасады/интерфейсы.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Узел-хаб</h3>
+  <p>Высокая центральность узла (центральность=0.1458) относительно p95=0.1417.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.owner.Owner</div>
+  <p><strong>Рекомендация:</strong> Снизьте транзитивную связанность: выделите промежуточные сервисы или перенесите общие функции в стабильный модуль.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Узел-хаб</h3>
+  <p>Высокая центральность узла (центральность=0.1458) относительно p95=0.1417.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.vet.Vet</div>
+  <p><strong>Рекомендация:</strong> Снизьте транзитивную связанность: выделите промежуточные сервисы или перенесите общие функции в стабильный модуль.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Избыточная связанность</h3>
+  <p>Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.PetClinicRuntimeHints</div>
+  <p><strong>Рекомендация:</strong> Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Избыточная связанность</h3>
+  <p>Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.owner.Owner</div>
+  <p><strong>Рекомендация:</strong> Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Избыточная связанность</h3>
+  <p>Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.owner.Pet</div>
+  <p><strong>Рекомендация:</strong> Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Избыточная связанность</h3>
+  <p>Узел имеет высокую исходящую связанность (Ce=6), превышающую адаптивный порог p95=3.0000.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.owner.PetController</div>
+  <p><strong>Рекомендация:</strong> Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Избыточная связанность</h3>
+  <p>Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.owner.VisitController</div>
+  <p><strong>Рекомендация:</strong> Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Избыточная связанность</h3>
+  <p>Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.vet.Vet</div>
+  <p><strong>Рекомендация:</strong> Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры.</p>
+</article>
+
+<article class="pattern medium">
+  <h3>Избыточная связанность</h3>
+  <p>Узел имеет высокую исходящую связанность (Ce=3), превышающую адаптивный порог p95=3.0000.</p>
+  <p><strong>Критичность:</strong> средняя</p>
+  <div><strong>Узлы:</strong> org.springframework.samples.petclinic.vet.VetController</div>
+  <p><strong>Рекомендация:</strong> Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры.</p>
+</article>
+
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -3,10 +3,12 @@
 Каталог содержит пример артефактов, сгенерированных для A/B-эксперимента:
 - `index.html`
 - `metrics.json`
+- `artifact.json`
 - `graph.dot`
 - `variants/before/*`
 - `variants/after/*`
 - `variants/compare/*`
+  - в `variants/before` и `variants/after` дополнительно есть `artifact.json`
 
 Для повторной генерации:
 
@@ -39,3 +41,4 @@ cp -R reports/variants-experiment/compare-report/* docs/sample-report/variants/c
 
 Для объяснения «из чего сложился ASI» см. блок:
 - `metrics.json -> asiExplanation`
+- `artifact.json -> normalizedMetricsByNode` и `calculationMetadata`

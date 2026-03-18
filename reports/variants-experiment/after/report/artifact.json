@@ -1,0 +1,383 @@
+{
+  "summary" : {
+    "analysisLevel" : "package",
+    "nodeCount" : 7,
+    "edgeCount" : 12,
+    "cycleCount" : 0,
+    "patternCount" : 3,
+    "asiOverall" : 0.6671428571428571,
+    "generatedAt" : 1773824987.365277000
+  },
+  "metricsByNode" : {
+    "com.demo.analytics" : {
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "ca" : 1,
+      "ce" : 1,
+      "instability" : 0.5,
+      "degreeCentrality" : 0.16666666666666666,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.7433333333333333
+    },
+    "com.demo.api" : {
+      "fanIn" : 0,
+      "fanOut" : 2,
+      "ca" : 0,
+      "ce" : 2,
+      "instability" : 1.0,
+      "degreeCentrality" : 0.16666666666666666,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.5533333333333333
+    },
+    "com.demo.infra" : {
+      "fanIn" : 2,
+      "fanOut" : 1,
+      "ca" : 2,
+      "ce" : 1,
+      "instability" : 0.3333333333333333,
+      "degreeCentrality" : 0.25,
+      "betweennessCentrality" : 2.0,
+      "asi" : 0.76
+    },
+    "com.demo.model" : {
+      "fanIn" : 4,
+      "fanOut" : 0,
+      "ca" : 4,
+      "ce" : 0,
+      "instability" : 0.0,
+      "degreeCentrality" : 0.3333333333333333,
+      "betweennessCentrality" : 0.0,
+      "asi" : 0.8666666666666667
+    },
+    "com.demo.repo" : {
+      "fanIn" : 2,
+      "fanOut" : 2,
+      "ca" : 2,
+      "ce" : 2,
+      "instability" : 0.5,
+      "degreeCentrality" : 0.3333333333333333,
+      "betweennessCentrality" : 3.0,
+      "asi" : 0.6366666666666667
+    },
+    "com.demo.service" : {
+      "fanIn" : 1,
+      "fanOut" : 5,
+      "ca" : 1,
+      "ce" : 5,
+      "instability" : 0.8333333333333334,
+      "degreeCentrality" : 0.5,
+      "betweennessCentrality" : 4.0,
+      "asi" : 0.35
+    },
+    "com.demo.util" : {
+      "fanIn" : 2,
+      "fanOut" : 1,
+      "ca" : 2,
+      "ce" : 1,
+      "instability" : 0.3333333333333333,
+      "degreeCentrality" : 0.25,
+      "betweennessCentrality" : 1.0,
+      "asi" : 0.76
+    }
+  },
+  "normalizedMetricsByNode" : {
+    "com.demo.analytics" : {
+      "instability" : {
+        "rawValue" : 0.5,
+        "normalizedValue" : 0.5,
+        "weight" : 0.3,
+        "contribution" : 0.15
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.16666666666666666,
+        "normalizedValue" : 0.3333333333333333,
+        "weight" : 0.2,
+        "contribution" : 0.06666666666666667
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.2,
+        "weight" : 0.2,
+        "contribution" : 0.04000000000000001
+      },
+      "riskScore" : 0.2566666666666667,
+      "asi" : 0.7433333333333333
+    },
+    "com.demo.api" : {
+      "instability" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.3,
+        "contribution" : 0.3
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.16666666666666666,
+        "normalizedValue" : 0.3333333333333333,
+        "weight" : 0.2,
+        "contribution" : 0.06666666666666667
+      },
+      "coupling" : {
+        "rawValue" : 2.0,
+        "normalizedValue" : 0.4,
+        "weight" : 0.2,
+        "contribution" : 0.08000000000000002
+      },
+      "riskScore" : 0.44666666666666666,
+      "asi" : 0.5533333333333333
+    },
+    "com.demo.infra" : {
+      "instability" : {
+        "rawValue" : 0.3333333333333333,
+        "normalizedValue" : 0.3333333333333333,
+        "weight" : 0.3,
+        "contribution" : 0.09999999999999999
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.25,
+        "normalizedValue" : 0.5,
+        "weight" : 0.2,
+        "contribution" : 0.1
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.2,
+        "weight" : 0.2,
+        "contribution" : 0.04000000000000001
+      },
+      "riskScore" : 0.24000000000000002,
+      "asi" : 0.76
+    },
+    "com.demo.model" : {
+      "instability" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.3333333333333333,
+        "normalizedValue" : 0.6666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.13333333333333333
+      },
+      "coupling" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.2,
+        "contribution" : 0.0
+      },
+      "riskScore" : 0.13333333333333333,
+      "asi" : 0.8666666666666667
+    },
+    "com.demo.repo" : {
+      "instability" : {
+        "rawValue" : 0.5,
+        "normalizedValue" : 0.5,
+        "weight" : 0.3,
+        "contribution" : 0.15
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.3333333333333333,
+        "normalizedValue" : 0.6666666666666666,
+        "weight" : 0.2,
+        "contribution" : 0.13333333333333333
+      },
+      "coupling" : {
+        "rawValue" : 2.0,
+        "normalizedValue" : 0.4,
+        "weight" : 0.2,
+        "contribution" : 0.08000000000000002
+      },
+      "riskScore" : 0.36333333333333334,
+      "asi" : 0.6366666666666667
+    },
+    "com.demo.service" : {
+      "instability" : {
+        "rawValue" : 0.8333333333333334,
+        "normalizedValue" : 0.8333333333333334,
+        "weight" : 0.3,
+        "contribution" : 0.25
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.5,
+        "normalizedValue" : 1.0,
+        "weight" : 0.2,
+        "contribution" : 0.2
+      },
+      "coupling" : {
+        "rawValue" : 5.0,
+        "normalizedValue" : 1.0,
+        "weight" : 0.2,
+        "contribution" : 0.2
+      },
+      "riskScore" : 0.65,
+      "asi" : 0.35
+    },
+    "com.demo.util" : {
+      "instability" : {
+        "rawValue" : 0.3333333333333333,
+        "normalizedValue" : 0.3333333333333333,
+        "weight" : 0.3,
+        "contribution" : 0.09999999999999999
+      },
+      "cycle" : {
+        "rawValue" : 0.0,
+        "normalizedValue" : 0.0,
+        "weight" : 0.3,
+        "contribution" : 0.0
+      },
+      "centrality" : {
+        "rawValue" : 0.25,
+        "normalizedValue" : 0.5,
+        "weight" : 0.2,
+        "contribution" : 0.1
+      },
+      "coupling" : {
+        "rawValue" : 1.0,
+        "normalizedValue" : 0.2,
+        "weight" : 0.2,
+        "contribution" : 0.04000000000000001
+      },
+      "riskScore" : 0.24000000000000002,
+      "asi" : 0.76
+    }
+  },
+  "asiOverall" : 0.6671428571428571,
+  "asiByNode" : {
+    "com.demo.analytics" : 0.7433333333333333,
+    "com.demo.api" : 0.5533333333333333,
+    "com.demo.infra" : 0.76,
+    "com.demo.model" : 0.8666666666666667,
+    "com.demo.repo" : 0.6366666666666667,
+    "com.demo.service" : 0.35,
+    "com.demo.util" : 0.76
+  },
+  "cycles" : {
+    "count" : 0,
+    "scc" : [ ]
+  },
+  "detectedPatterns" : [ {
+    "type" : "GOD_NODE",
+    "title" : "Перегруженный пакет/класс",
+    "severity" : "high",
+    "description" : "Узел имеет экстремально высокую исходящую степень=5, что указывает на концентрацию ответственности.",
+    "nodes" : [ "com.demo.service" ],
+    "recommendation" : "Разделите узел на тематические модули и сократите число внешних зависимостей через фасады/интерфейсы."
+  }, {
+    "type" : "HUB_DEPENDENCY",
+    "title" : "Узел-хаб",
+    "severity" : "medium",
+    "description" : "Высокая центральность узла (центральность=0.5000) относительно p95=0.4500.",
+    "nodes" : [ "com.demo.service" ],
+    "recommendation" : "Снизьте транзитивную связанность: выделите промежуточные сервисы или перенесите общие функции в стабильный модуль."
+  }, {
+    "type" : "EXCESSIVE_COUPLING",
+    "title" : "Избыточная связанность",
+    "severity" : "medium",
+    "description" : "Узел имеет высокую исходящую связанность (Ce=5), превышающую адаптивный порог p95=4.1000.",
+    "nodes" : [ "com.demo.service" ],
+    "recommendation" : "Сократите число исходящих зависимостей: разбейте сценарии использования и внедрите явные порты/адаптеры."
+  } ],
+  "topRiskyNodes" : [ {
+    "node" : "com.demo.service",
+    "asi" : 0.35,
+    "riskScore" : 0.65
+  }, {
+    "node" : "com.demo.api",
+    "asi" : 0.5533333333333333,
+    "riskScore" : 0.44666666666666666
+  }, {
+    "node" : "com.demo.repo",
+    "asi" : 0.6366666666666667,
+    "riskScore" : 0.36333333333333334
+  }, {
+    "node" : "com.demo.analytics",
+    "asi" : 0.7433333333333333,
+    "riskScore" : 0.2566666666666667
+  }, {
+    "node" : "com.demo.infra",
+    "asi" : 0.76,
+    "riskScore" : 0.24000000000000002
+  }, {
+    "node" : "com.demo.util",
+    "asi" : 0.76,
+    "riskScore" : 0.24000000000000002
+  }, {
+    "node" : "com.demo.model",
+    "asi" : 0.8666666666666667,
+    "riskScore" : 0.13333333333333333
+  } ],
+  "calculationMetadata" : {
+    "formula" : "ASI = 1 - (w_instability*R_instability + w_cycles*R_cycles + w_centrality*R_centrality + w_coupling*R_coupling)",
+    "runParameters" : {
+      "project" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/examples/architecture-variants/variant-b-good",
+      "level" : "package",
+      "out" : "/Users/valeriali/IdeaProjects/architecture-stability-analyzer/reports/variants-experiment/after",
+      "format" : [ "html", "json" ],
+      "exclude" : "",
+      "maxDepth" : 64,
+      "includeTests" : false,
+      "asiConfig" : ""
+    },
+    "weightsConfigured" : {
+      "instability" : 0.3,
+      "cycles" : 0.3,
+      "centrality" : 0.2,
+      "coupling" : 0.2
+    },
+    "weightsNormalized" : {
+      "instability" : 0.3,
+      "cycles" : 0.3,
+      "centrality" : 0.2,
+      "coupling" : 0.2
+    },
+    "normalizationContext" : {
+      "maxCentrality" : 0.5,
+      "maxCe" : 5.0
+    },
+    "overallContribution" : {
+      "avgInstabilityContribution" : 0.15,
+      "avgCycleContribution" : 0.0,
+      "avgCentralityContribution" : 0.11428571428571428,
+      "avgCouplingContribution" : 0.06857142857142859,
+      "avgRiskScore" : 0.33285714285714285,
+      "overallAsi" : 0.6671428571428571
+    }
+  }
+}

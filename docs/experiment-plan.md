@@ -43,6 +43,7 @@
 
 Для каждого сценария:
 - `metrics.json`
+- `artifact.json` (машиночитаемая декомпозиция ASI)
 - `graph.dot`
 - `index.html`
 - сводная таблица в `docs/`:

@@ -15,11 +15,13 @@ import java.nio.file.Path;
 public class ReportGenerator {
     private final GraphExporter graphExporter;
     private final JsonReportWriter jsonReportWriter;
+    private final MachineReadableReportWriter machineReadableReportWriter;
     private final HtmlReportRenderer htmlReportRenderer;
 
     public ReportGenerator(GraphExporter graphExporter) {
         this.graphExporter = graphExporter;
         this.jsonReportWriter = new JsonReportWriter();
+        this.machineReadableReportWriter = new MachineReadableReportWriter();
         this.htmlReportRenderer = new HtmlReportRenderer();
     }
 
@@ -28,6 +30,9 @@ public class ReportGenerator {
 
         Path jsonFile = reportDir.resolve("metrics.json");
         jsonReportWriter.write(result, jsonFile);
+
+        Path artifactFile = reportDir.resolve("artifact.json");
+        machineReadableReportWriter.write(result, artifactFile);
 
         Path dotFile = reportDir.resolve("graph.dot");
         graphExporter.exportDot(rebuildGraph(result), dotFile);

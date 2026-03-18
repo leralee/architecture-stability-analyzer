@@ -11,6 +11,7 @@
 - Генерирует отчеты:
   - `report/index.html`
   - `report/metrics.json`
+  - `report/artifact.json` (машиночитаемый артефакт для экспериментов)
   - `report/graph.dot`
 - В `metrics.json` экспортирует explainability ASI:
   - исходные метрики;

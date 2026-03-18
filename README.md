@@ -12,6 +12,11 @@
   - `report/index.html`
   - `report/metrics.json`
   - `report/graph.dot`
+- В `metrics.json` экспортирует explainability ASI:
+  - исходные метрики;
+  - нормализованные значения;
+  - веса;
+  - вклад каждого компонента в ASI (per-node и overall).
 - Генерирует compare-отчет До/После:
   - `compare-report/index.html`
   - `compare-report/compare.json`

@@ -205,5 +205,227 @@
     "centrality" : 0.2,
     "coupling" : 0.2
   },
-  "generatedAt" : 1773744176.604373000
+  "asiExplanation" : {
+    "configuredWeights" : {
+      "instability" : 0.3,
+      "cycles" : 0.3,
+      "centrality" : 0.2,
+      "coupling" : 0.2
+    },
+    "normalizedWeights" : {
+      "instability" : 0.3,
+      "cycles" : 0.3,
+      "centrality" : 0.2,
+      "coupling" : 0.2
+    },
+    "maxCentrality" : 0.75,
+    "maxCe" : 6.0,
+    "perNode" : {
+      "com.demo.analytics" : {
+        "instability" : {
+          "rawValue" : 0.3333333333333333,
+          "normalizedValue" : 0.3333333333333333,
+          "weight" : 0.3,
+          "contribution" : 0.09999999999999999
+        },
+        "cycle" : {
+          "rawValue" : 1.0,
+          "normalizedValue" : 1.0,
+          "weight" : 0.3,
+          "contribution" : 0.3
+        },
+        "centrality" : {
+          "rawValue" : 0.25,
+          "normalizedValue" : 0.3333333333333333,
+          "weight" : 0.2,
+          "contribution" : 0.06666666666666667
+        },
+        "coupling" : {
+          "rawValue" : 1.0,
+          "normalizedValue" : 0.16666666666666666,
+          "weight" : 0.2,
+          "contribution" : 0.03333333333333333
+        },
+        "riskScore" : 0.49999999999999994,
+        "asi" : 0.5
+      },
+      "com.demo.api" : {
+        "instability" : {
+          "rawValue" : 0.5,
+          "normalizedValue" : 0.5,
+          "weight" : 0.3,
+          "contribution" : 0.15
+        },
+        "cycle" : {
+          "rawValue" : 1.0,
+          "normalizedValue" : 1.0,
+          "weight" : 0.3,
+          "contribution" : 0.3
+        },
+        "centrality" : {
+          "rawValue" : 0.3333333333333333,
+          "normalizedValue" : 0.4444444444444444,
+          "weight" : 0.2,
+          "contribution" : 0.08888888888888889
+        },
+        "coupling" : {
+          "rawValue" : 2.0,
+          "normalizedValue" : 0.3333333333333333,
+          "weight" : 0.2,
+          "contribution" : 0.06666666666666667
+        },
+        "riskScore" : 0.6055555555555555,
+        "asi" : 0.3944444444444445
+      },
+      "com.demo.infra" : {
+        "instability" : {
+          "rawValue" : 0.4,
+          "normalizedValue" : 0.4,
+          "weight" : 0.3,
+          "contribution" : 0.12
+        },
+        "cycle" : {
+          "rawValue" : 1.0,
+          "normalizedValue" : 1.0,
+          "weight" : 0.3,
+          "contribution" : 0.3
+        },
+        "centrality" : {
+          "rawValue" : 0.4166666666666667,
+          "normalizedValue" : 0.5555555555555556,
+          "weight" : 0.2,
+          "contribution" : 0.11111111111111112
+        },
+        "coupling" : {
+          "rawValue" : 2.0,
+          "normalizedValue" : 0.3333333333333333,
+          "weight" : 0.2,
+          "contribution" : 0.06666666666666667
+        },
+        "riskScore" : 0.5977777777777777,
+        "asi" : 0.40222222222222226
+      },
+      "com.demo.model" : {
+        "instability" : {
+          "rawValue" : 0.0,
+          "normalizedValue" : 0.0,
+          "weight" : 0.3,
+          "contribution" : 0.0
+        },
+        "cycle" : {
+          "rawValue" : 0.0,
+          "normalizedValue" : 0.0,
+          "weight" : 0.3,
+          "contribution" : 0.0
+        },
+        "centrality" : {
+          "rawValue" : 0.3333333333333333,
+          "normalizedValue" : 0.4444444444444444,
+          "weight" : 0.2,
+          "contribution" : 0.08888888888888889
+        },
+        "coupling" : {
+          "rawValue" : 0.0,
+          "normalizedValue" : 0.0,
+          "weight" : 0.2,
+          "contribution" : 0.0
+        },
+        "riskScore" : 0.08888888888888889,
+        "asi" : 0.9111111111111111
+      },
+      "com.demo.repo" : {
+        "instability" : {
+          "rawValue" : 0.4,
+          "normalizedValue" : 0.4,
+          "weight" : 0.3,
+          "contribution" : 0.12
+        },
+        "cycle" : {
+          "rawValue" : 1.0,
+          "normalizedValue" : 1.0,
+          "weight" : 0.3,
+          "contribution" : 0.3
+        },
+        "centrality" : {
+          "rawValue" : 0.4166666666666667,
+          "normalizedValue" : 0.5555555555555556,
+          "weight" : 0.2,
+          "contribution" : 0.11111111111111112
+        },
+        "coupling" : {
+          "rawValue" : 2.0,
+          "normalizedValue" : 0.3333333333333333,
+          "weight" : 0.2,
+          "contribution" : 0.06666666666666667
+        },
+        "riskScore" : 0.5977777777777777,
+        "asi" : 0.40222222222222226
+      },
+      "com.demo.service" : {
+        "instability" : {
+          "rawValue" : 0.6666666666666666,
+          "normalizedValue" : 0.6666666666666666,
+          "weight" : 0.3,
+          "contribution" : 0.19999999999999998
+        },
+        "cycle" : {
+          "rawValue" : 1.0,
+          "normalizedValue" : 1.0,
+          "weight" : 0.3,
+          "contribution" : 0.3
+        },
+        "centrality" : {
+          "rawValue" : 0.75,
+          "normalizedValue" : 1.0,
+          "weight" : 0.2,
+          "contribution" : 0.2
+        },
+        "coupling" : {
+          "rawValue" : 6.0,
+          "normalizedValue" : 1.0,
+          "weight" : 0.2,
+          "contribution" : 0.2
+        },
+        "riskScore" : 0.8999999999999999,
+        "asi" : 0.10000000000000009
+      },
+      "com.demo.util" : {
+        "instability" : {
+          "rawValue" : 0.75,
+          "normalizedValue" : 0.75,
+          "weight" : 0.3,
+          "contribution" : 0.22499999999999998
+        },
+        "cycle" : {
+          "rawValue" : 1.0,
+          "normalizedValue" : 1.0,
+          "weight" : 0.3,
+          "contribution" : 0.3
+        },
+        "centrality" : {
+          "rawValue" : 0.6666666666666666,
+          "normalizedValue" : 0.8888888888888888,
+          "weight" : 0.2,
+          "contribution" : 0.17777777777777778
+        },
+        "coupling" : {
+          "rawValue" : 6.0,
+          "normalizedValue" : 1.0,
+          "weight" : 0.2,
+          "contribution" : 0.2
+        },
+        "riskScore" : 0.9027777777777777,
+        "asi" : 0.09722222222222232
+      }
+    },
+    "overall" : {
+      "avgInstabilityContribution" : 0.1307142857142857,
+      "avgCycleContribution" : 0.2571428571428572,
+      "avgCentralityContribution" : 0.12063492063492065,
+      "avgCouplingContribution" : 0.09047619047619047,
+      "avgRiskScore" : 0.598968253968254,
+      "overallAsi" : 0.401031746031746
+    }
+  },
+  "generatedAt" : 1773748550.051738000
 }

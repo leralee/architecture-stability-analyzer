@@ -23,6 +23,7 @@ public class AnalysisResult {
     private final List<PatternFinding> patterns;
     private final List<DependencyEdge> edges;
     private final AsiWeights weights;
+    private final AsiExplanation asiExplanation;
     private final Instant generatedAt;
 
     public AnalysisResult(
@@ -39,6 +40,7 @@ public class AnalysisResult {
             List<PatternFinding> patterns,
             List<DependencyEdge> edges,
             AsiWeights weights,
+            AsiExplanation asiExplanation,
             Instant generatedAt
     ) {
         this.runParameters = runParameters;
@@ -54,6 +56,7 @@ public class AnalysisResult {
         this.patterns = patterns;
         this.edges = edges;
         this.weights = weights;
+        this.asiExplanation = asiExplanation;
         this.generatedAt = generatedAt;
     }
 
@@ -107,6 +110,10 @@ public class AnalysisResult {
 
     public AsiWeights getWeights() {
         return weights;
+    }
+
+    public AsiExplanation getAsiExplanation() {
+        return asiExplanation;
     }
 
     public Instant getGeneratedAt() {

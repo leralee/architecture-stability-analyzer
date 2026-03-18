@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class AsiCalculatorTest {
 
@@ -31,5 +33,15 @@ class AsiCalculatorTest {
 
         assertTrue(riskAsi < stableAsi);
         assertTrue(result.overallAsi() >= 0.0 && result.overallAsi() <= 1.0);
+        assertNotNull(result.explanation());
+        assertNotNull(result.explanation().perNode().get("risk"));
+        assertEquals(
+                result.explanation().perNode().get("risk").riskScore(),
+                result.explanation().perNode().get("risk").instability().contribution()
+                        + result.explanation().perNode().get("risk").cycle().contribution()
+                        + result.explanation().perNode().get("risk").centrality().contribution()
+                        + result.explanation().perNode().get("risk").coupling().contribution(),
+                1e-9
+        );
     }
 }

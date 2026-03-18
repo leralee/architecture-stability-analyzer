@@ -36,3 +36,6 @@ cp -R reports/variants-experiment/compare-report/* docs/sample-report/variants/c
 - `cycles`: `1 -> 0` (`-1`)
 - `risky nodes`: `6 -> 1` (`-5`)
 - `max centrality`: `0.7500 -> 0.5000` (`-0.2500`)
+
+Для объяснения «из чего сложился ASI» см. блок:
+- `metrics.json -> asiExplanation`

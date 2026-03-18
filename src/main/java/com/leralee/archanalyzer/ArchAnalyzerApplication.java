@@ -110,6 +110,7 @@ public class ArchAnalyzerApplication {
                 patterns,
                 edges,
                 weights,
+                asiComputation.explanation(),
                 Instant.now()
         );
     }

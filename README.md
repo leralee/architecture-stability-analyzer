@@ -13,11 +13,16 @@
   - `report/metrics.json`
   - `report/artifact.json` (машиночитаемый артефакт для экспериментов)
   - `report/graph.dot`
+  - `report/graph-risky.dot` (риск-ориентированный граф с цветовыми акцентами)
 - В `metrics.json` экспортирует explainability ASI:
   - исходные метрики;
   - нормализованные значения;
   - веса;
   - вклад каждого компонента в ASI (per-node и overall).
+- В HTML-отчете показывает интерпретацию уровня устойчивости:
+  - `0.0-0.3` — низкая;
+  - `0.3-0.6` — средняя;
+  - `0.6-1.0` — высокая.
 - Генерирует compare-отчет До/После:
   - `compare-report/index.html`
   - `compare-report/compare.json`

@@ -1,0 +1,31 @@
+strict digraph G {
+  rankdir=LR;
+  label="Риск-граф (циклы=красный, хабы=оранжевый, устойчивые=зеленый)";
+  labelloc=t;
+  v_654020280 [ label="com.demo.analytics" style="filled" color="#dc2626" fillcolor="#fee2e2" penwidth="2.2" ];
+  v_1667975516 [ label="com.demo.api" style="filled" color="#dc2626" fillcolor="#fee2e2" penwidth="2.2" ];
+  v_908998802 [ label="com.demo.infra" style="filled" color="#dc2626" fillcolor="#fee2e2" penwidth="2.2" ];
+  v_912720363 [ label="com.demo.model" style="filled" color="#16a34a" fillcolor="#dcfce7" penwidth="2.0" ];
+  v_168129648 [ label="com.demo.repo" style="filled" color="#dc2626" fillcolor="#fee2e2" penwidth="2.2" ];
+  v_1708139767 [ label="com.demo.service" style="filled" color="#dc2626" fillcolor="#fee2e2" penwidth="2.2" ];
+  v_168233216 [ label="com.demo.util" style="filled" color="#dc2626" fillcolor="#fee2e2" penwidth="2.2" ];
+  v_908998802 -> v_1708139767 [ color="#dc2626" penwidth="2.0" ];
+  v_908998802 -> v_168233216 [ color="#dc2626" penwidth="2.0" ];
+  v_168233216 -> v_654020280 [ color="#dc2626" penwidth="2.0" ];
+  v_168233216 -> v_1667975516 [ color="#dc2626" penwidth="2.0" ];
+  v_168233216 -> v_908998802 [ color="#dc2626" penwidth="2.0" ];
+  v_168233216 -> v_912720363 [ color="#94a3b8" ];
+  v_168233216 -> v_168129648 [ color="#dc2626" penwidth="2.0" ];
+  v_168233216 -> v_1708139767 [ color="#dc2626" penwidth="2.0" ];
+  v_1667975516 -> v_1708139767 [ color="#dc2626" penwidth="2.0" ];
+  v_1667975516 -> v_912720363 [ color="#94a3b8" ];
+  v_1708139767 -> v_654020280 [ color="#dc2626" penwidth="2.0" ];
+  v_1708139767 -> v_912720363 [ color="#94a3b8" ];
+  v_1708139767 -> v_168129648 [ color="#dc2626" penwidth="2.0" ];
+  v_1708139767 -> v_168233216 [ color="#dc2626" penwidth="2.0" ];
+  v_1708139767 -> v_1667975516 [ color="#dc2626" penwidth="2.0" ];
+  v_1708139767 -> v_908998802 [ color="#dc2626" penwidth="2.0" ];
+  v_168129648 -> v_908998802 [ color="#dc2626" penwidth="2.0" ];
+  v_168129648 -> v_912720363 [ color="#94a3b8" ];
+  v_654020280 -> v_168129648 [ color="#dc2626" penwidth="2.0" ];
+}

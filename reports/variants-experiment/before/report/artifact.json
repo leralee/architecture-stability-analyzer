@@ -6,7 +6,9 @@
     "cycleCount" : 1,
     "patternCount" : 5,
     "asiOverall" : 0.401031746031746,
-    "generatedAt" : 1773824987.023056000
+    "stabilityLevel" : "средняя",
+    "interpretationScale" : "0.0-0.3: низкая, 0.3-0.6: средняя, 0.6-1.0: высокая",
+    "generatedAt" : 1773825927.845504000
   },
   "metricsByNode" : {
     "com.demo.analytics" : {
@@ -382,8 +384,8 @@
       "coupling" : 0.2
     },
     "normalizationContext" : {
-      "maxCe" : 6.0,
-      "maxCentrality" : 0.75
+      "maxCentrality" : 0.75,
+      "maxCe" : 6.0
     },
     "overallContribution" : {
       "avgInstabilityContribution" : 0.1307142857142857,

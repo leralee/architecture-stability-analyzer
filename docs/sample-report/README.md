@@ -5,10 +5,11 @@
 - `metrics.json`
 - `artifact.json`
 - `graph.dot`
+- `graph-risky.dot`
 - `variants/before/*`
 - `variants/after/*`
 - `variants/compare/*`
-  - в `variants/before` и `variants/after` дополнительно есть `artifact.json`
+  - в `variants/before` и `variants/after` дополнительно есть `artifact.json`, `graph.dot`, `graph-risky.dot`
 
 Для повторной генерации:
 

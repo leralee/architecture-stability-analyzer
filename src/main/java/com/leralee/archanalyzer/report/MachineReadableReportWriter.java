@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.leralee.archanalyzer.model.AnalysisResult;
 import com.leralee.archanalyzer.model.AsiExplanation;
+import com.leralee.archanalyzer.util.AsiInterpretationUtils;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -60,6 +61,8 @@ public class MachineReadableReportWriter {
         summary.put("cycleCount", result.getCycleCount());
         summary.put("patternCount", result.getPatterns().size());
         summary.put("asiOverall", result.getOverallAsi());
+        summary.put("stabilityLevel", AsiInterpretationUtils.level(result.getOverallAsi()));
+        summary.put("interpretationScale", AsiInterpretationUtils.scaleText());
         summary.put("generatedAt", result.getGeneratedAt());
         return summary;
     }

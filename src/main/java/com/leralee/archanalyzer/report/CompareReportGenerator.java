@@ -68,7 +68,7 @@ public class CompareReportGenerator {
             conclusion = "Архитектура без значимых изменений";
         }
 
-        String explanation = "ASI: %.4f -> %.4f (%+.4f); циклы: %d -> %d (%+d); рискованные узлы: %d -> %d (%+d); max centrality: %.4f -> %.4f (%+.4f).".formatted(
+        String explanation = "ASI: %.4f -> %.4f (%+.4f); циклы: %d -> %d (%+d); рискованные узлы: %d -> %d (%+d); макс. центральность: %.4f -> %.4f (%+.4f).".formatted(
                 before.overallAsi(),
                 after.overallAsi(),
                 asiDelta,

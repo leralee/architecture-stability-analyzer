@@ -77,9 +77,9 @@ public class CompareHtmlReportRenderer {
                     <div class="card"><div>Рискованные узлы до</div><div class="metric">%d</div></div>
                     <div class="card"><div>Рискованные узлы после</div><div class="metric">%d</div></div>
                     <div class="card"><div>Дельта рискованных узлов</div><div class="metric">%+d</div></div>
-                    <div class="card"><div>Max centrality до</div><div class="metric">%.4f</div></div>
-                    <div class="card"><div>Max centrality после</div><div class="metric">%.4f</div></div>
-                    <div class="card"><div>Дельта max centrality</div><div class="metric">%+.4f</div></div>
+                    <div class="card"><div>Макс. центральность до</div><div class="metric">%.4f</div></div>
+                    <div class="card"><div>Макс. центральность после</div><div class="metric">%.4f</div></div>
+                    <div class="card"><div>Дельта макс. центральности</div><div class="metric">%+.4f</div></div>
                   </section>
 
                   <section class="card">

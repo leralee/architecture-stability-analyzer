@@ -3,6 +3,7 @@ package com.leralee.archanalyzer.report;
 import com.leralee.archanalyzer.model.AnalysisResult;
 import com.leralee.archanalyzer.model.NodeMetrics;
 import com.leralee.archanalyzer.model.PatternFinding;
+import com.leralee.archanalyzer.util.AsiInterpretationUtils;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -48,6 +49,9 @@ public class HtmlReportRenderer {
         String patterns = result.getPatterns().isEmpty()
                 ? "<p>Паттерны деградации не обнаружены.</p>"
                 : result.getPatterns().stream().map(this::renderPatternCard).collect(Collectors.joining("\n"));
+
+        String stabilityLevel = AsiInterpretationUtils.level(result.getOverallAsi());
+        String stabilityScale = AsiInterpretationUtils.scaleText();
 
         return """
                 <!doctype html>
@@ -144,6 +148,13 @@ public class HtmlReportRenderer {
                     <div class="card"><div>Узлы</div><div class="metric">%d</div></div>
                     <div class="card"><div>Ребра</div><div class="metric">%d</div></div>
                     <div class="card"><div>Циклы</div><div class="metric">%d</div></div>
+                    <div class="card"><div>Уровень устойчивости</div><div class="metric" style="font-size:24px;">%s</div></div>
+                  </section>
+
+                  <section class="card">
+                    <h2>Интерпретация результата</h2>
+                    <p><strong>Текущий уровень архитектурной устойчивости:</strong> %s</p>
+                    <p><strong>Шкала:</strong> %s</p>
                   </section>
 
                   <section class="grid">
@@ -194,6 +205,9 @@ public class HtmlReportRenderer {
                 result.getNodeCount(),
                 result.getEdgeCount(),
                 result.getCycleCount(),
+                escape(stabilityLevel),
+                escape(stabilityLevel),
+                escape(stabilityScale),
                 riskyRows,
                 topFanOutRows,
                 topCentralityRows,

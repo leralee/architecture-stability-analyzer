@@ -45,6 +45,7 @@
 - `metrics.json`
 - `artifact.json` (машиночитаемая декомпозиция ASI)
 - `graph.dot`
+- `graph-risky.dot` (визуализация зон архитектурного риска)
 - `index.html`
 - сводная таблица в `docs/`:
   - проект

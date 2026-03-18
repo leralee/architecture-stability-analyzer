@@ -15,7 +15,7 @@ public class CompareConsoleSummaryPrinter {
                 report.cyclesBefore(), report.cyclesAfter(), report.cyclesDelta());
         System.out.printf("Рискованные узлы до: %d, после: %d, дельта: %+d%n",
                 report.riskyNodesBefore(), report.riskyNodesAfter(), report.riskyNodesDelta());
-        System.out.printf("Max centrality до: %.4f (%s), после: %.4f (%s), дельта: %+.4f%n",
+        System.out.printf("Макс. центральность до: %.4f (%s), после: %.4f (%s), дельта: %+.4f%n",
                 report.maxCentralityBefore(), report.topCentralNodeBefore(),
                 report.maxCentralityAfter(), report.topCentralNodeAfter(),
                 report.maxCentralityDelta());
